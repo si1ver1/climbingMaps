@@ -46,11 +46,11 @@
       "lat": 33.00895,
       "lng": -116.970747,
       "elevationFt": null,
-      "routeCount": 96,
+      "routeCount": 95,
       "typesSummary": {
         "Boulder": 38,
         "Trad": 15,
-        "TR": 64,
+        "TR": 63,
         "Sport": 11,
         "Aid": 0
       },
@@ -65,15 +65,15 @@
       "lat": 33.012958,
       "lng": -116.972439,
       "elevationFt": null,
-      "routeCount": 52,
+      "routeCount": 31,
       "typesSummary": {
-        "Boulder": 17,
+        "Boulder": 14,
         "Trad": 2,
-        "TR": 35,
+        "TR": 17,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V-easy\u2013V8 / 5.5\u20135.12a",
+      "gradeRange": "V-easy\u2013V7 / 5.7\u20135.11a",
       "mpUrl": "https://www.mountainproject.com/area/124024870/fry-koegel-trail",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -84,9 +84,9 @@
       "lat": 33.005755,
       "lng": -116.967524,
       "elevationFt": null,
-      "routeCount": 37,
+      "routeCount": 36,
       "typesSummary": {
-        "Boulder": 27,
+        "Boulder": 26,
         "Trad": 0,
         "TR": 10,
         "Sport": 0,
@@ -103,11 +103,11 @@
       "lat": 33.005203,
       "lng": -116.96663,
       "elevationFt": null,
-      "routeCount": 35,
+      "routeCount": 34,
       "typesSummary": {
         "Boulder": 15,
         "Trad": 2,
-        "TR": 22,
+        "TR": 21,
         "Sport": 2,
         "Aid": 0
       },
@@ -255,11 +255,11 @@
       "lat": 33.00468,
       "lng": -116.965477,
       "elevationFt": null,
-      "routeCount": 22,
+      "routeCount": 21,
       "typesSummary": {
         "Boulder": 8,
         "Trad": 1,
-        "TR": 14,
+        "TR": 13,
         "Sport": 0,
         "Aid": 0
       },
@@ -274,15 +274,15 @@
       "lat": 33.006692,
       "lng": -116.965387,
       "elevationFt": null,
-      "routeCount": 20,
+      "routeCount": 19,
       "typesSummary": {
         "Boulder": 6,
         "Trad": 0,
-        "TR": 14,
+        "TR": 13,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V0\u2013V14 / 5.8\u20135.12a",
+      "gradeRange": "V0\u2013V14 / 5.10\u20135.12a",
       "mpUrl": "https://www.mountainproject.com/area/105796445/seminar-wall-area",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -331,11 +331,11 @@
       "lat": 33.008682,
       "lng": -116.976498,
       "elevationFt": null,
-      "routeCount": 26,
+      "routeCount": 27,
       "typesSummary": {
         "Boulder": 17,
         "Trad": 12,
-        "TR": 13,
+        "TR": 14,
         "Sport": 6,
         "Aid": 0
       },
@@ -369,11 +369,11 @@
       "lat": 33.005499,
       "lng": -116.962065,
       "elevationFt": null,
-      "routeCount": 19,
+      "routeCount": 17,
       "typesSummary": {
         "Boulder": 12,
         "Trad": 3,
-        "TR": 6,
+        "TR": 4,
         "Sport": 0,
         "Aid": 0
       },
@@ -388,15 +388,15 @@
       "lat": 33.009934,
       "lng": -116.968497,
       "elevationFt": null,
-      "routeCount": 15,
+      "routeCount": 16,
       "typesSummary": {
         "Boulder": 5,
         "Trad": 6,
-        "TR": 5,
+        "TR": 6,
         "Sport": 2,
         "Aid": 0
       },
-      "gradeRange": "5.7\u20135.11b",
+      "gradeRange": "5.7\u20135.12",
       "mpUrl": "https://www.mountainproject.com/area/105931351/out-of-sight-boulder-area",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -407,11 +407,11 @@
       "lat": 33.007891,
       "lng": -116.965293,
       "elevationFt": null,
-      "routeCount": 13,
+      "routeCount": 14,
       "typesSummary": {
         "Boulder": 7,
         "Trad": 1,
-        "TR": 6,
+        "TR": 7,
         "Sport": 2,
         "Aid": 0
       },
@@ -502,15 +502,15 @@
       "lat": 33.006347,
       "lng": -116.960247,
       "elevationFt": null,
-      "routeCount": 11,
+      "routeCount": 10,
       "typesSummary": {
         "Boulder": 9,
         "Trad": 2,
-        "TR": 2,
+        "TR": 1,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V0\u2013V10 / 5.7\u20135.10",
+      "gradeRange": "V0\u2013V10 / 5.7\u20135.8",
       "mpUrl": "https://www.mountainproject.com/area/106767081/practice-boulder",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -521,15 +521,15 @@
       "lat": 33.004707,
       "lng": -116.967887,
       "elevationFt": null,
-      "routeCount": 9,
+      "routeCount": 11,
       "typesSummary": {
-        "Boulder": 5,
+        "Boulder": 6,
         "Trad": 2,
-        "TR": 6,
+        "TR": 7,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V2 / 5.9\u20135.12a",
+      "gradeRange": "V2\u2013V7 / 5.8\u20135.12a",
       "mpUrl": "https://www.mountainproject.com/area/106759904/grand-central-station",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -540,15 +540,15 @@
       "lat": 33.00565,
       "lng": -116.965933,
       "elevationFt": null,
-      "routeCount": 9,
+      "routeCount": 8,
       "typesSummary": {
-        "Boulder": 4,
+        "Boulder": 3,
         "Trad": 2,
         "TR": 5,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V1\u2013V7 / 5.5-\u20135.12a/b",
+      "gradeRange": "V4-5\u2013V7 / 5.5-\u20135.12a/b",
       "mpUrl": "https://www.mountainproject.com/area/105792281/robbins-boulder",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -559,11 +559,11 @@
       "lat": 33.006987,
       "lng": -116.967023,
       "elevationFt": null,
-      "routeCount": 7,
+      "routeCount": 6,
       "typesSummary": {
         "Boulder": 0,
         "Trad": 0,
-        "TR": 7,
+        "TR": 6,
         "Sport": 0,
         "Aid": 0
       },
@@ -578,15 +578,15 @@
       "lat": 33.006308,
       "lng": -116.961452,
       "elevationFt": null,
-      "routeCount": 9,
+      "routeCount": 10,
       "typesSummary": {
         "Boulder": 3,
         "Trad": 0,
-        "TR": 7,
+        "TR": 8,
         "Sport": 2,
         "Aid": 0
       },
-      "gradeRange": "V0\u2013V1 / 5.10a\u20135.11d",
+      "gradeRange": "V0\u2013V1 / 5.10\u20135.11d",
       "mpUrl": "https://www.mountainproject.com/area/105791610/hear-my-train-a-comin-boulder",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -635,15 +635,15 @@
       "lat": 33.013791,
       "lng": -116.974369,
       "elevationFt": null,
-      "routeCount": 6,
+      "routeCount": 9,
       "typesSummary": {
-        "Boulder": 3,
+        "Boulder": 4,
         "Trad": 2,
-        "TR": 1,
+        "TR": 3,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V0 / 5.7\u20135.8-",
+      "gradeRange": "V0\u2013V1 / 5.7\u20135.9",
       "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -711,15 +711,15 @@
       "lat": 33.012664,
       "lng": -116.975775,
       "elevationFt": null,
-      "routeCount": 4,
+      "routeCount": 12,
       "typesSummary": {
         "Boulder": 1,
         "Trad": 3,
-        "TR": 1,
+        "TR": 9,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V1 / 5.7\u20135.9",
+      "gradeRange": "V1 / 5.7\u20135.12a",
       "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -768,15 +768,15 @@
       "lat": 33.012877,
       "lng": -116.965859,
       "elevationFt": null,
-      "routeCount": 3,
+      "routeCount": 4,
       "typesSummary": {
         "Boulder": 1,
         "Trad": 2,
-        "TR": 0,
+        "TR": 1,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "Mixed",
+      "gradeRange": "5.11c",
       "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -787,15 +787,15 @@
       "lat": 33.01212,
       "lng": -116.974485,
       "elevationFt": null,
-      "routeCount": 3,
+      "routeCount": 12,
       "typesSummary": {
-        "Boulder": 1,
+        "Boulder": 3,
         "Trad": 2,
-        "TR": 0,
+        "TR": 7,
         "Sport": 1,
         "Aid": 0
       },
-      "gradeRange": "5.5\u20135.7",
+      "gradeRange": "V2\u2013V8 / 5.5\u20135.12",
       "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -920,15 +920,15 @@
       "lat": 33.004142,
       "lng": -116.966699,
       "elevationFt": null,
-      "routeCount": 2,
+      "routeCount": 4,
       "typesSummary": {
-        "Boulder": 2,
+        "Boulder": 3,
         "Trad": 2,
-        "TR": 0,
+        "TR": 1,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "5.8\u20135.12c",
+      "gradeRange": "V1 / 5.8\u20135.12c",
       "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -973,19 +973,19 @@
     {
       "id": "elephant-boulder",
       "name": "Elephant Boulder",
-      "description": "Granite climbing sector on Mount Woodson (Elephant Boulder).",
+      "description": "Granite boulder just off the road near the Water Tank. Features Elephant's Trunk hand crack (5.10a / V0, plus V1 sit start), Elephant's Face to the left (5.10a / V0), a 5.6 featured face, and a 5.4 slabby downclimb.",
       "lat": 33.005803,
       "lng": -116.963057,
       "elevationFt": null,
-      "routeCount": 1,
+      "routeCount": 3,
       "typesSummary": {
-        "Boulder": 0,
+        "Boulder": 2,
         "Trad": 0,
-        "TR": 1,
+        "TR": 3,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "5.6",
+      "gradeRange": "5.6\u20135.10a",
       "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -1116,8 +1116,8 @@
     {
       "id": "mp-fry-koegel-trail-captain-hook-s-boo-box-350",
       "name": "Captain Hook\u2019s Boo Box",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "Boulder"
@@ -1305,8 +1305,8 @@
     {
       "id": "mp-fry-koegel-trail-grip-the-lip-353",
       "name": "Grip the Lip",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "Boulder"
@@ -1644,8 +1644,8 @@
     {
       "id": "mp-fry-koegel-trail-victory-at-sea-359",
       "name": "Victory at Sea",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "TR"
@@ -1919,8 +1919,8 @@
     {
       "id": "mp-fry-koegel-trail-divergent-332",
       "name": "Divergent",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -3919,8 +3919,8 @@
     {
       "id": "mp-the-playground-area-sickle-crack-472",
       "name": "Sickle Crack",
-      "areaId": "the-playground-area",
-      "areaName": "The Playground Area",
+      "areaId": "sickle-crack-boulder-area",
+      "areaName": "Sickle Crack Boulder Area",
       "subArea": "Sickle Crack Boulder",
       "types": [
         "TR"
@@ -4003,8 +4003,8 @@
     {
       "id": "mp-fry-koegel-trail-chomp-on-this-331",
       "name": "Chomp on This",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -4177,8 +4177,8 @@
     {
       "id": "mp-fry-koegel-trail-spatial-thinking-337",
       "name": "Spatial Thinking",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -4346,8 +4346,8 @@
     {
       "id": "mp-fry-koegel-trail-brain-stem-330",
       "name": "Brain Stem",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -4367,8 +4367,8 @@
     {
       "id": "mp-fry-koegel-trail-flying-arete-334",
       "name": "Flying Arete",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -4430,8 +4430,8 @@
     {
       "id": "mp-fry-koegel-trail-lost-at-sea-357",
       "name": "Lost at Sea",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "TR"
@@ -4673,8 +4673,8 @@
       "stars": 3.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.009248,
-      "lng": -116.973495,
+      "lat": 33.009639,
+      "lng": -116.973193,
       "hasExactGps": true,
       "description": "Description\nClassic Woodson sandbag. It's so there and then .... This testpiece gets the cardio going by offering offhands with no feet, to fist, to offwidth snailing at the top. Running laps on this will get you ready for some of Yosemite's 5.9s...Highly Recommended\nLocation\nAfter cresting the road to the summit, continue west down the road through the city of antennas. Just as the last antenna is past this route and its step-brother the The Test Tube are found on the left.\nProtection\nTR, bolts. Walk up the backside",
       "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZjezay6WSa11XEVvUXkRPiqC_Dnm7BdJSZqEhjj6yT4MCAK4987Eha2vLO292zaXSi3cBE3wZ36qSgVRSSNbWL2ofDN95jF7tGrSmu608Cy4p8-fs5NTNN6l1Px4OC5s2AYdxpmWAnR4bRG3GLidFHCEYCErJznLOp7xswwPKShoP5jFJ8zMg5skUvhS5FWGiuaHvDGtwftP4pGNXqqSJCwkjLFke53Tb2IfaOne7aZSKdex50pY1D6Jls?fife=s16383",
@@ -4683,8 +4683,8 @@
     {
       "id": "mp-the-summit-area-dragon-arete-494",
       "name": "Dragon Arete",
-      "areaId": "the-summit-area",
-      "areaName": "The Summit Area",
+      "areaId": "south-west-slope",
+      "areaName": "South West Slope",
       "subArea": "Summit Area West",
       "types": [
         "TR"
@@ -5021,8 +5021,8 @@
     {
       "id": "mp-fry-koegel-trail-dead-in-the-water-352",
       "name": "Dead in the Water",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "TR"
@@ -5063,8 +5063,8 @@
     {
       "id": "mp-fry-koegel-trail-extreme-hiking-333",
       "name": "Extreme Hiking",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -5117,8 +5117,8 @@
       "stars": 3.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.006147,
-      "lng": -116.961423,
+      "lat": 33.006006,
+      "lng": -116.96133,
       "hasExactGps": true,
       "description": "This is a hard face problem, involving thin edging moves over a just slightly less than vertical face. Kinda dicey up high, as there are really no give-away moves. Descent to the left corner\nLocation Suggest change\nThis route is found at the base of Tower One, in the shade.\nProtection Suggest change\nTR bolts\nTR, 22 ft (7 m)\nFA: Amick, Allenby 1989",
       "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZgXma2USRd90H3IP9UdZmpSrxovRiCXNq6NctRly_bwxKq5IAu8xiro1hBSgaEy3hnXu6q8ypvJzpdQKt5WXeZEdT2nOlEgqdglWJZVxjfEzTp6lzSJB7CSt6DZJ1USv4-UfUAc2yFEO9SSoXYxhe7Z_CymjITKWRInwweku6LHo9URa2sj3YNG7u4US6LFqyxcTZ1g6uKm99KYx5BGF_NV1Tai6fqLsnVHXrE1SJXHOv5iS8H0cya1hSQ?fife=s16383",
@@ -5390,8 +5390,8 @@
       "stars": 3.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.006625,
-      "lng": -116.965484,
+      "lat": 33.007008,
+      "lng": -116.964553,
       "hasExactGps": true,
       "description": "This Woodson classic follows the knobs about halfway up the middle of Seminar Wall, with an impounding move or three to the left (crux) before following the corner to the top. A direct line up the middle has been done by Eric Knuth, titled \"Move Over Junior, 5.12+\"\nProtection: TR bolts. Homemade \"ladder\" in the back to assist in set-up.",
       "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZjB5-0GiBVOQjeZlXM7w8nknveVUTXKG20T0wDvvMkpxmOr-2ndvqAsT37WR9yrDoLUJ1VHlyM2SMyH1E5eabCW-kzfgRJHdvm7FZsTVpUJRJVoKep4dYadHgp6S9RTHB5iX3Qh1_n1dfKCY8cG1_TC9TxotuZ8qb8c0cfuxnPpMjHzRkrvKB3kZ9fnYKqNMDAESMyxAXdQNy-Spbs4NNrNkcgaJJCFov9le8uOUJKFh8w_WNNF3Ylme18?fife=s16383",
@@ -5463,8 +5463,8 @@
     {
       "id": "mp-fry-koegel-trail-walk-on-water-360",
       "name": "Walk on Water",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "TR"
@@ -5866,8 +5866,8 @@
     {
       "id": "mp-fry-koegel-trail-walk-the-plank-361",
       "name": "Walk the Plank",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "TR"
@@ -6013,8 +6013,8 @@
     {
       "id": "mp-fry-koegel-trail-hyperfine-344",
       "name": "Hyperfine",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lecture-hall-area",
+      "areaName": "The Lecture Hall Area",
       "subArea": "The Lecture Hall",
       "types": [
         "TR"
@@ -6391,8 +6391,8 @@
     {
       "id": "mp-fry-koegel-trail-lighthouse-crack-355",
       "name": "Lighthouse Crack",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "TR"
@@ -6433,9 +6433,9 @@
     {
       "id": "mp-california-night-area-patchouli-arete-6",
       "name": "Patchouli arete",
-      "areaId": "california-night-area",
-      "areaName": "California Night Area",
-      "subArea": "California Night Area",
+      "areaId": "out-of-sight-boulder-area",
+      "areaName": "Out of Sight Boulder Area",
+      "subArea": "Out of Sight Boulder Area",
       "types": [
         "TR"
       ],
@@ -6919,8 +6919,8 @@
     {
       "id": "mp-fry-koegel-trail-orinoco-flow-336",
       "name": "Orinoco Flow",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -7467,8 +7467,8 @@
     {
       "id": "mp-fry-koegel-trail-middle-finger-373",
       "name": "Middle Finger",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "triple-crack-boulder-area",
+      "areaName": "Triple Crack Boulder Area",
       "subArea": "Triple Cracks Boulder",
       "types": [
         "Boulder"
@@ -7635,9 +7635,9 @@
     {
       "id": "mp-robbins-boulder-unnamed-171",
       "name": "Unnamed",
-      "areaId": "robbins-boulder",
-      "areaName": "Robbins Boulder",
-      "subArea": "Robbins Boulder",
+      "areaId": "sickle-crack-boulder-area",
+      "areaName": "Sickle Crack Boulder Area",
+      "subArea": "Sickle Crack Boulder Area",
       "types": [
         "Boulder"
       ],
@@ -8707,8 +8707,8 @@
     {
       "id": "mp-jaws-boulder-area-unknown-403",
       "name": "Unknown",
-      "areaId": "jaws-boulder-area",
-      "areaName": "Jaws Boulder Area",
+      "areaId": "grand-central-station",
+      "areaName": "Grand Central Station",
       "subArea": "Jaws Vicinity",
       "types": [
         "Boulder"
@@ -8917,8 +8917,8 @@
     {
       "id": "mp-fry-koegel-trail-guiding-lite-354",
       "name": "Guiding Lite",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "the-lighthouse-area",
+      "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
       "types": [
         "TR"
@@ -9652,8 +9652,8 @@
     {
       "id": "mp-fry-koegel-trail-strange-pleasures-374",
       "name": "Strange Pleasures",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "triple-crack-boulder-area",
+      "areaName": "Triple Crack Boulder Area",
       "subArea": "Triple Cracks Boulder",
       "types": [
         "TR"
@@ -9736,8 +9736,8 @@
     {
       "id": "mp-fry-koegel-trail-around-the-bend-372",
       "name": "Around the Bend",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "triple-crack-boulder-area",
+      "areaName": "Triple Crack Boulder Area",
       "subArea": "Triple Cracks Boulder",
       "types": [
         "TR"
@@ -10324,9 +10324,9 @@
     {
       "id": "mp-practice-boulder-finger-crack-150",
       "name": "Finger Crack",
-      "areaId": "practice-boulder",
-      "areaName": "Practice Boulder",
-      "subArea": "Practice Boulder",
+      "areaId": "hear-my-train-a-comin-boulder",
+      "areaName": "Hear My Train A Comin' Boulder",
+      "subArea": "Hear My Train A Comin' Boulder",
       "types": [
         "TR"
       ],
@@ -10639,11 +10639,12 @@
     {
       "id": "mp-masters-of-the-universe-elephant-s-face-81",
       "name": "Elephant's Face",
-      "areaId": "masters-of-the-universe",
-      "areaName": "Masters of the Universe",
-      "subArea": "Masters of the Universe",
+      "areaId": "elephant-boulder",
+      "areaName": "Elephant Boulder",
+      "subArea": "Elephant Boulder",
       "types": [
-        "TR"
+        "TR",
+        "Boulder"
       ],
       "grade": "5.10a",
       "gradeSort": 210.1,
@@ -10660,11 +10661,12 @@
     {
       "id": "mp-masters-of-the-universe-elephant-s-trunk-82",
       "name": "Elephant's Trunk",
-      "areaId": "masters-of-the-universe",
-      "areaName": "Masters of the Universe",
-      "subArea": "Masters of the Universe",
+      "areaId": "elephant-boulder",
+      "areaName": "Elephant Boulder",
+      "subArea": "Elephant Boulder",
       "types": [
-        "TR"
+        "TR",
+        "Boulder"
       ],
       "grade": "5.10a",
       "gradeSort": 210.1,
@@ -11049,8 +11051,8 @@
       "stars": 2.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.008499,
-      "lng": -116.972106,
+      "lat": 33.008504,
+      "lng": -116.972,
       "hasExactGps": true,
       "description": "5.10B \u2014 big incut handholds up overhanging E face (tr bolts) FA- Piggot",
       "imageUrl": null,
@@ -11778,9 +11780,9 @@
     {
       "id": "mp-uncertainty-principle-area-lemon-chiffon-287",
       "name": "Lemon Chiffon",
-      "areaId": "uncertainty-principle-area",
-      "areaName": "Uncertainty Principle Area",
-      "subArea": "Uncertainty Principle Area",
+      "areaId": "the-missing-link-area",
+      "areaName": "The Missing Link Area",
+      "subArea": "The Missing Link Area",
       "types": [
         "TR"
       ],
@@ -11895,8 +11897,8 @@
       "stars": 2.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.009248,
-      "lng": -116.973495,
+      "lat": 33.009251,
+      "lng": -116.97357,
       "hasExactGps": true,
       "description": "5.11A \u2014 flare w/fingers in back (gear +pole) FA- Piggot?",
       "imageUrl": null,
@@ -12367,8 +12369,8 @@
     {
       "id": "mp-fry-koegel-trail-minutia-matters-335",
       "name": "Minutia Matters",
-      "areaId": "fry-koegel-trail",
-      "areaName": "Fry Koegel Trail",
+      "areaId": "brain-stem-rock-area",
+      "areaName": "Brain Stem Rock Area",
       "subArea": "Brain Stem Rock",
       "types": [
         "TR"
@@ -13633,8 +13635,8 @@
       "stars": 1.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.005532,
-      "lng": -116.961694,
+      "lat": 33.005739,
+      "lng": -116.961654,
       "hasExactGps": true,
       "description": "Chimney Rocks (GPS= 00\u201920.04\u201d 57\u201942.06\u201d)\nSouth Side\n15 5.7* dihedral/crack on W side of S face (2 bolt anchor)\nA3+ Slim Jim- rurps, 2 fixed heads, and hooks on C of S face (2bolt anchor)\n5.9 generic slab up E face, start up either side of flake (tr bolts)\nLower Block\n5.11** S arete on the E block (tr bolts)\n5.11+? thin face between corners (thread chalkstone, gear, or bolts on upper block to tr)\n5.10+ up and right to ledge and slabby rounded SE corner (tread chalkstone, gear, or bolts on upper block to tr)\nCenter Corridor\n5.2* squeeze chimney all the way inside the center corridor of the formation (2bolt anchor)\n.0- horizontal slot through to",
       "imageUrl": null,
@@ -14221,9 +14223,9 @@
     {
       "id": "mp-seminar-wall-area-unknown-197",
       "name": "unknown",
-      "areaId": "seminar-wall-area",
-      "areaName": "Seminar Wall Area",
-      "subArea": "Seminar Wall Area",
+      "areaId": "grand-central-station",
+      "areaName": "Grand Central Station",
+      "subArea": "Grand Central Station",
       "types": [
         "TR"
       ],
@@ -14427,8 +14429,8 @@
       "stars": 1.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.008972,
-      "lng": -116.977181,
+      "lat": 33.008928,
+      "lng": -116.977238,
       "hasExactGps": true,
       "description": "Right side directly on trail, big rock easily spotted from the Diving Board (GPS= N532 W635)\n114 5.9 * fists and wider crack on S side\n115a 5.12A** Thorvald- S side directly on trail, crux lieback, left and up face, will want pad for start, trick beta for start and trick gear for safe topout, (gear, boulders, or 2nd rope and Ogre\u2019s bolts) FA- Roed, Lanman\n115b 5.12A** Thorstein- same start, then reach right to next vertical crack, 2nd crux harder but psychologically easier then the left finish FA- Roed, Lanman\n115c V4** crux start only\n116 5.11A** Norsemen- from corner jam and lieback left to vertical crack (same finish as Thorstein), tiny tr",
       "imageUrl": null,
@@ -14575,8 +14577,8 @@
       "stars": 1.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.002059,
-      "lng": -116.988063,
+      "lat": 33.004578,
+      "lng": -116.98898,
       "hasExactGps": true,
       "description": "5.9 \u2014 (tr) Clarence",
       "imageUrl": null,
@@ -17010,6 +17012,27 @@
       "mpUrl": "https://www.mountainproject.com/area/105799341/the-summit-area"
     },
     {
+      "id": "kml-elephant-boulder-face-201",
+      "name": "5.6 Face",
+      "areaId": "elephant-boulder",
+      "areaName": "Elephant Boulder",
+      "subArea": "Elephant Boulder",
+      "types": [
+        "TR"
+      ],
+      "grade": "5.6",
+      "gradeSort": 206.0,
+      "stars": 0.0,
+      "pitches": 1,
+      "lengthFt": null,
+      "lat": 33.005847,
+      "lng": -116.963118,
+      "hasExactGps": true,
+      "description": "",
+      "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZiHEQ-MgT-XBfo2klhP-mklqTDZDSym_YSCiwhwZkJ1ATkOyVLdKmaHQelyYKWzhAwMulsHq2JhN7sd77dpmdMFohmnXaHNY5eqjakDeyDxRioCmXReXpxFBB46gscy3ezCghWgjFFxExkjkYRxn9CT0BN94wYeKuSfJkDpysTlSMnJvgsWV9eYSJauWUdTR0fmmoEcA4mVeq14oPymTTjj2vpFVcR9fq1u0S9A_3BTu6T3keU3jawjHXE?fife=s16383",
+      "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson"
+    },
+    {
       "id": "kml-the-yoav-cracks-offwidth-fingers-485",
       "name": "Offwidth/fingers",
       "areaId": "the-yoav-cracks",
@@ -17073,27 +17096,6 @@
       "description": "next boulder NE of previous\n125 .6 offwidth on W side FA- Lanman\n126 .9 offwidth on E side FA- Roed",
       "imageUrl": null,
       "mpUrl": "https://www.mountainproject.com/area/120305652/the-goblin-boulders"
-    },
-    {
-      "id": "kml-elephant-boulder-face-201",
-      "name": "face",
-      "areaId": "elephant-boulder",
-      "areaName": "Elephant Boulder",
-      "subArea": "Elephant Boulder",
-      "types": [
-        "TR"
-      ],
-      "grade": "5.6",
-      "gradeSort": 206.0,
-      "stars": 0.0,
-      "pitches": 1,
-      "lengthFt": null,
-      "lat": 33.005847,
-      "lng": -116.963118,
-      "hasExactGps": true,
-      "description": "",
-      "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZiHEQ-MgT-XBfo2klhP-mklqTDZDSym_YSCiwhwZkJ1ATkOyVLdKmaHQelyYKWzhAwMulsHq2JhN7sd77dpmdMFohmnXaHNY5eqjakDeyDxRioCmXReXpxFBB46gscy3ezCghWgjFFxExkjkYRxn9CT0BN94wYeKuSfJkDpysTlSMnJvgsWV9eYSJauWUdTR0fmmoEcA4mVeq14oPymTTjj2vpFVcR9fq1u0S9A_3BTu6T3keU3jawjHXE?fife=s16383",
-      "mpUrl": "https://www.mountainproject.com/area/105791148/mount-woodson"
     },
     {
       "id": "kml-adams-boulder-fists-location-approximate-421",

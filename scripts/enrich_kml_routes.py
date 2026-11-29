@@ -393,14 +393,58 @@ def main() -> None:
             )
             added_subclimbs += 1
 
+    # 2b. Reassign exact-GPS routes sitting directly on a closer specific area
+    # (e.g. Elephant's Face & Elephant's Trunk grouped under Masters of the Universe)
+    reassigned_area = 0
+    for r in routes:
+        if not r.get("hasExactGps"):
+            continue
+        cur_area = area_by_id.get(r["areaId"])
+        if not cur_area:
+            continue
+        d_cur = dist_m(cur_area["lat"], cur_area["lng"], r["lat"], r["lng"])
+        if d_cur < 100.0:
+            continue
+        best_area = min(areas, key=lambda ca: dist_m(ca["lat"], ca["lng"], r["lat"], r["lng"]))
+        d_best = dist_m(best_area["lat"], best_area["lng"], r["lat"], r["lng"])
+        if best_area["id"] != r["areaId"] and d_best <= 36.0:
+            if r.get("subArea") == cur_area["name"]:
+                r["subArea"] = best_area["name"]
+            r["areaId"] = best_area["id"]
+            r["areaName"] = best_area["name"]
+            reassigned_area += 1
+
+    # Polish Elephant Boulder metadata
+    for r in routes:
+        if r["id"] == "kml-elephant-boulder-face-201" and r["name"].lower() == "face":
+            r["name"] = "5.6 Face"
+        elif r["id"] in (
+            "mp-masters-of-the-universe-elephant-s-face-81",
+            "mp-masters-of-the-universe-elephant-s-trunk-82",
+        ):
+            for t in ("Boulder", "TR"):
+                if t not in r["types"]:
+                    r["types"].append(t)
+
+    eb = area_by_id.get("elephant-boulder")
+    if eb and eb.get("description") == "Granite climbing sector on Mount Woodson (Elephant Boulder).":
+        eb["description"] = (
+            "Granite boulder just off the road near the Water Tank. "
+            "Features Elephant's Trunk hand crack (5.10a / V0, plus V1 sit start), "
+            "Elephant's Face to the left (5.10a / V0), a 5.6 featured face, and a 5.4 slabby downclimb."
+        )
+
     # 3. Recompute area summaries & validate
     by_area: dict[str, list[dict[str, Any]]] = {}
     for r in routes:
         assert in_bounds(r["lat"], r["lng"]), f"Out of bounds: {r}"
         by_area.setdefault(r["areaId"], []).append(r)
 
+    empty_areas: list[str] = []
     for a in areas:
         rs = by_area.get(a["id"], [])
+        if len(rs) == 0:
+            empty_areas.append(a["id"])
         a["routeCount"] = len(rs)
         ts = {"Boulder": 0, "Trad": 0, "TR": 0, "Sport": 0, "Aid": 0}
         v_grades, yds_grades = [], []
@@ -434,6 +478,8 @@ def main() -> None:
     print(f"Upgraded route GPS:  {upgraded_gps}")
     print(f"Filled descriptions: {enriched_desc}")
     print(f"New named subclimbs: {added_subclimbs}")
+    print(f"Reassigned to closer area: {reassigned_area}")
+    print(f"Empty areas:         {len(empty_areas)} {empty_areas}")
     print(f"Total routes:        {len(routes)}")
     print(f"Unique GPS routes:   {before_uniq} -> {after_uniq}")
     print(f"Area-anchor only:    {before_anchor} -> {after_anchor}")
