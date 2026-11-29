@@ -65,81 +65,85 @@ export function FilterBar({
         )}
       </div>
 
-      <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
-        {ALL_CLIMB_TYPES.map((type) => {
-          const active = filters.selectedTypes.includes(type);
-          const meta = CLIMB_TYPE_META[type];
-          return (
-            <button
-              key={type}
-              type="button"
-              onClick={() => onToggleType(type)}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-                active
-                  ? `${meta.bgClass} ${meta.textClass} ${meta.borderClass}`
-                  : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20 hover:text-white'
-              }`}
-            >
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: meta.color }}
-              />
-              {type}
-            </button>
-          );
-        })}
+      <div className="flex flex-col gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {ALL_CLIMB_TYPES.map((type) => {
+            const active = filters.selectedTypes.includes(type);
+            const meta = CLIMB_TYPE_META[type];
+            return (
+              <button
+                key={type}
+                type="button"
+                onClick={() => onToggleType(type)}
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+                  active
+                    ? `${meta.bgClass} ${meta.textClass} ${meta.borderClass}`
+                    : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20 hover:text-white'
+                }`}
+              >
+                <span
+                  className="h-2 w-2 rounded-full"
+                  style={{ backgroundColor: meta.color }}
+                />
+                {type}
+              </button>
+            );
+          })}
+        </div>
 
-        <button
-          type="button"
-          onClick={cycleGradeBracket}
-          title="Cycle difficulty bracket"
-          className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-            filters.gradeBracket !== 'all'
-              ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
-              : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20'
-          }`}
-        >
-          <Gauge className="h-3 w-3" />
-          {GRADE_BRACKET_LABELS[filters.gradeBracket]}
-        </button>
-
-        <button
-          type="button"
-          onClick={cycleStars}
-          title="Cycle minimum star rating"
-          className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-            filters.minStars > 0
-              ? 'border-amber-400/50 bg-amber-500/15 text-amber-300'
-              : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20'
-          }`}
-        >
-          <Star className="h-3 w-3 fill-current" />
-          {filters.minStars > 0 ? `${filters.minStars}★+` : 'All ★'}
-        </button>
-
-        <button
-          type="button"
-          onClick={onToggleOnlySaved}
-          title="Show only favorites & ticks"
-          className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
-            filters.onlySaved
-              ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
-              : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20'
-          }`}
-        >
-          <Bookmark className="h-3 w-3" />
-          Saved
-        </button>
-
-        {hasFilters && (
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
-            onClick={onReset}
-            className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-300 hover:bg-white/10 hover:text-white"
+            onClick={cycleGradeBracket}
+            title="Cycle difficulty bracket"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              filters.gradeBracket !== 'all'
+                ? 'border-emerald-400/50 bg-emerald-500/15 text-emerald-300'
+                : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20'
+            }`}
           >
-            Reset
+            <Gauge className="h-3 w-3" />
+            {GRADE_BRACKET_LABELS[filters.gradeBracket]}
           </button>
-        )}
+
+          <button
+            type="button"
+            onClick={cycleStars}
+            title="Cycle minimum star rating"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              filters.minStars > 0
+                ? 'border-amber-400/50 bg-amber-500/15 text-amber-300'
+                : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20'
+            }`}
+          >
+            <Star className="h-3 w-3 fill-current" />
+            {filters.minStars > 0 ? `${filters.minStars}★+` : 'All ★'}
+          </button>
+
+          <button
+            type="button"
+            onClick={onToggleOnlySaved}
+            title="Show only favorites & ticks"
+            className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-medium transition ${
+              filters.onlySaved
+                ? 'border-sky-400/50 bg-sky-500/15 text-sky-300'
+                : 'border-white/10 bg-slate-900/60 text-slate-300 hover:border-white/20'
+            }`}
+          >
+            <Bookmark className="h-3 w-3" />
+            Saved
+          </button>
+
+          {hasFilters && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-xs text-slate-300 hover:bg-white/10 hover:text-white"
+            >
+              Reset
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );

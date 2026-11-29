@@ -640,8 +640,12 @@ export function App() {
       />
 
       {/* Top-Left Brand + Search & Filter HUD */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex flex-col items-center px-3 pt-2.5 safe-pt md:items-start md:pl-4">
-        <div className="pointer-events-auto w-full max-w-[440px] rounded-2xl border border-white/15 bg-slate-950/84 p-2.5 shadow-2xl backdrop-blur-xl">
+      <div
+        className={`pointer-events-none absolute inset-x-0 top-0 flex flex-col items-center px-3 pt-2.5 safe-pt md:items-start md:pl-4 ${
+          show3dMenu ? 'z-40' : 'z-30'
+        }`}
+      >
+        <div className="pointer-events-auto w-full max-w-[460px] rounded-2xl border border-white/15 bg-slate-950/84 p-2.5 shadow-2xl backdrop-blur-xl">
           {/* Compact Brand Bar */}
           <div className="relative mb-2 flex items-center justify-between gap-2 px-0.5">
             <div className="flex min-w-0 items-center gap-2">
@@ -649,7 +653,7 @@ export function App() {
               <span className="truncate text-xs font-extrabold tracking-tight text-white">
                 Mt. Woodson 3D Atlas
               </span>
-              <span className="hidden sm:inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+              <span className="hidden shrink-0 whitespace-nowrap sm:inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
                 {dataset.meta.areaCount} areas • {dataset.meta.routeCount} climbs
               </span>
             </div>
@@ -748,7 +752,7 @@ export function App() {
       )}
 
       {/* Right Floating 3D Control Stack */}
-      <div className="pointer-events-auto absolute right-3 top-40 z-20 flex flex-col gap-2 md:top-4">
+      <div className="pointer-events-auto absolute right-3 top-[204px] z-20 flex flex-col gap-2 md:top-4">
         <button
           type="button"
           onClick={handleOverview}
@@ -834,13 +838,13 @@ export function App() {
           <button
             type="button"
             onClick={() => setDesktopDrawerOpen(true)}
-            className="absolute left-4 top-[170px] z-20 flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/85 px-3 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-xl hover:border-amber-400/50"
+            className="absolute left-4 top-[200px] z-20 flex items-center gap-2 rounded-xl border border-white/15 bg-slate-950/85 px-3 py-2 text-xs font-semibold text-white shadow-xl backdrop-blur-xl hover:border-amber-400/50"
           >
             <PanelLeftOpen className="h-4 w-4 text-amber-400" />
             Show Climb List ({filteredAreas.length})
           </button>
         ) : (
-          <aside className="absolute bottom-4 left-4 top-[168px] z-20 flex w-[380px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/84 shadow-2xl backdrop-blur-xl">
+          <aside className="absolute bottom-4 left-4 top-[200px] z-20 flex w-[380px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-950/84 shadow-2xl backdrop-blur-xl">
             <button
               type="button"
               onClick={() => setDesktopDrawerOpen(false)}
