@@ -11,7 +11,7 @@ import {
   WOODSON_DEFAULT_VIEW,
   type BasemapMode,
 } from '../utils/mapTiles';
-import { getPrimaryColor } from '../utils/grades';
+import { ALL_CLIMB_TYPES, getPrimaryColor } from '../utils/grades';
 import { registerMapIcons } from '../utils/mapIcons';
 import {
   HAS_3D_MODEL_AREA_IDS,
@@ -109,7 +109,7 @@ export function WoodsonMapLibre({
     () => ({
       type: 'FeatureCollection',
       features: areas.map((a) => {
-        const primaryType = (['Boulder', 'Trad', 'TR', 'Sport', 'Aid'] as const).find(
+        const primaryType = ALL_CLIMB_TYPES.find(
           (t) => a.typesSummary[t] > 0
         );
         const primaryColor = getPrimaryColor(primaryType ? [primaryType] : ['Boulder']);

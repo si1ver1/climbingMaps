@@ -1,4 +1,4 @@
-export type ClimbType = 'Boulder' | 'Trad' | 'TR' | 'Sport' | 'Aid';
+export type ClimbType = 'Boulder' | 'TR' | 'Sport' | 'Trad' | 'Aid';
 
 export type GradeBracket = 'all' | 'easy' | 'moderate' | 'hard';
 

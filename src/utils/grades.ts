@@ -5,7 +5,7 @@ import type {
   RouteWithDisplayCoords,
 } from '../types/climbing';
 
-export const ALL_CLIMB_TYPES: ClimbType[] = ['Boulder', 'Trad', 'TR', 'Sport', 'Aid'];
+export const ALL_CLIMB_TYPES: ClimbType[] = ['Boulder', 'TR', 'Sport', 'Trad', 'Aid'];
 
 export const CLIMB_TYPE_META: Record<
   ClimbType,
@@ -26,14 +26,6 @@ export const CLIMB_TYPE_META: Record<
     dotClass: 'bg-emerald-400',
     label: 'Boulder',
   },
-  Trad: {
-    color: '#f59e0b',
-    bgClass: 'bg-amber-500/15',
-    textClass: 'text-amber-300',
-    borderClass: 'border-amber-500/40',
-    dotClass: 'bg-amber-400',
-    label: 'Trad',
-  },
   TR: {
     color: '#38bdf8',
     bgClass: 'bg-sky-500/15',
@@ -43,19 +35,27 @@ export const CLIMB_TYPE_META: Record<
     label: 'Top-Rope',
   },
   Sport: {
-    color: '#f43f5e',
-    bgClass: 'bg-rose-500/15',
-    textClass: 'text-rose-300',
-    borderClass: 'border-rose-500/40',
-    dotClass: 'bg-rose-400',
+    color: '#f59e0b',
+    bgClass: 'bg-amber-500/15',
+    textClass: 'text-amber-300',
+    borderClass: 'border-amber-500/40',
+    dotClass: 'bg-amber-400',
     label: 'Sport',
   },
-  Aid: {
+  Trad: {
     color: '#a855f7',
     bgClass: 'bg-purple-500/15',
     textClass: 'text-purple-300',
     borderClass: 'border-purple-500/40',
     dotClass: 'bg-purple-400',
+    label: 'Trad',
+  },
+  Aid: {
+    color: '#f43f5e',
+    bgClass: 'bg-rose-500/15',
+    textClass: 'text-rose-300',
+    borderClass: 'border-rose-500/40',
+    dotClass: 'bg-rose-400',
     label: 'Aid',
   },
 };

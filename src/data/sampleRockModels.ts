@@ -43,7 +43,7 @@ export const ROCK_MODELS: RockModelEntry[] = [
         name: 'Robbins Crack',
         grade: '5.10a',
         type: 'Trad',
-        color: '#f59e0b',
+        color: '#a855f7',
         description: 'Classic Mount Woodson finger-to-hand splitter straight up the central granite seam.',
         cameraAngle: [10, 18, 5.2],
         guideDirs: [
@@ -169,7 +169,7 @@ export const ROCK_MODELS: RockModelEntry[] = [
         name: 'Out of Sight',
         grade: '5.9',
         type: 'Trad',
-        color: '#f59e0b',
+        color: '#a855f7',
         description: 'Four-star Mount Woodson classic crack & face line sweeping up the clean granite wall.',
         cameraAngle: [-8, 18, 5.4],
         guideDirs: [

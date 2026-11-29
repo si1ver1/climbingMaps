@@ -36,7 +36,7 @@ import {
 const RockViewerModal = lazy(() => import('./components/RockViewerModal'));
 import { useClimbingState } from './hooks/useClimbingState';
 import type { PointOfInterest, RouteSortOption } from './types/climbing';
-import { ALL_CLIMB_TYPES, CLIMB_TYPE_META, formatStars } from './utils/grades';
+import { ALL_CLIMB_TYPES, CLIMB_TYPE_META, formatStars, getPrimaryType } from './utils/grades';
 import type { BasemapMode } from './utils/mapTiles';
 
 type SheetDetent = 'peek' | 'half' | 'full';
@@ -464,7 +464,7 @@ export function App() {
 
             <div className="flex flex-col gap-1.5">
               {areaRoutes.map((route) => {
-                const meta = CLIMB_TYPE_META[route.types[0] || 'Boulder'];
+                const meta = CLIMB_TYPE_META[getPrimaryType(route.types)];
                 return (
                   <button
                     key={route.id}
@@ -517,7 +517,7 @@ export function App() {
                   Matching Climbs ({filteredRoutes.length})
                 </div>
                 {matchingRoutesForSearch.map((route) => {
-                  const meta = CLIMB_TYPE_META[route.types[0] || 'Boulder'];
+                  const meta = CLIMB_TYPE_META[getPrimaryType(route.types)];
                   return (
                     <button
                       key={route.id}
