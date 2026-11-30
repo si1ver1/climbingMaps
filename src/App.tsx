@@ -139,6 +139,14 @@ export function App() {
     setCameraCmd({ ...cmd, nonce: Date.now() + Math.random() });
   };
 
+  const getViewportOffset = (forMobileHalfSheet = true): [number, number] => {
+    if (window.innerWidth >= 768) {
+      return [desktopDrawerOpen ? 195 : 0, 0];
+    }
+    if (!forMobileHalfSheet) return [0, 0];
+    return [0, -Math.round((window.innerHeight * 0.42 - 64) / 2)];
+  };
+
   useEffect(() => {
     getCachedTileCount().then(setCachedTileCount).catch(() => {});
     return () => {
@@ -301,7 +309,8 @@ export function App() {
         type: 'route',
         lat: route.displayLat,
         lng: route.displayLng,
-        zoom: 17.6,
+        zoom: 16.5,
+        offset: getViewportOffset(true),
       });
     }
     setMobileTopExpanded(false);
@@ -312,7 +321,14 @@ export function App() {
     selectRoute(null);
     selectArea(null);
     setSelectedPoi(poi);
-    issueCamera({ type: 'point', lat: poi.lat, lng: poi.lng, zoom: 16.5, pitch: 56 });
+    issueCamera({
+      type: 'point',
+      lat: poi.lat,
+      lng: poi.lng,
+      zoom: 16.5,
+      pitch: 48,
+      offset: getViewportOffset(true),
+    });
     setMobileTopExpanded(false);
     setMobileDetent('half');
   };
@@ -336,9 +352,22 @@ export function App() {
     const rockParam = params.get('rock');
 
     if (routeParam && dataset.routes.some((r) => r.id === routeParam)) {
-      const r = dataset.routes.find((rt) => rt.id === routeParam)!;
+      const rWithDisplay = filteredRoutes.find((rt) => rt.id === routeParam);
+      const raw = dataset.routes.find((rt) => rt.id === routeParam)!;
+      const lat = rWithDisplay ? rWithDisplay.displayLat : raw.lat;
+      const lng = rWithDisplay ? rWithDisplay.displayLng : raw.lng;
       selectRoute(routeParam);
-      issueCamera({ type: 'route', lat: r.lat, lng: r.lng, zoom: 17.6 });
+      issueCamera({
+        type: 'route',
+        lat,
+        lng,
+        zoom: 16.4,
+        pitch: 46,
+        offset: getViewportOffset(true),
+      });
+      if (window.innerWidth < 768) {
+        setMobileDetent('half');
+      }
     } else if (areaParam && dataset.areas.some((a) => a.id === areaParam)) {
       handleSelectArea(areaParam);
     }
@@ -565,7 +594,9 @@ export function App() {
                 type: 'route',
                 lat: r.displayLat,
                 lng: r.displayLng,
-                zoom: 17.8,
+                zoom: 16.8,
+                pitch: 46,
+                offset: getViewportOffset(true),
               })
             }
           />

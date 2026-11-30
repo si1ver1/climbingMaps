@@ -27,6 +27,7 @@ export interface MapCameraCommand {
   pitch?: number;
   bounds?: [[number, number], [number, number]];
   padding?: { top: number; bottom: number; left: number; right: number };
+  offset?: [number, number];
 }
 
 export interface UserGpsLocation {
@@ -107,6 +108,7 @@ export function WoodsonMapLibre({
   poisRef.current = pointsOfInterest;
   const lastShowRoutesRef = useRef<boolean | null>(null);
   const hoveredRef = useRef<{ source: string; id: string | number } | null>(null);
+  const lastExecutedCameraNonceRef = useRef<number | null>(null);
 
   // Build GeoJSON FeatureCollections cleanly only when data/selection changes
   const areasGeoJson = useMemo<GeoJSON.FeatureCollection>(
@@ -867,81 +869,148 @@ export function WoodsonMapLibre({
     };
   }, [autoOrbit, mapReady]);
 
-  // Single imperative camera controller (snappy easeTo transitions)
+  // Single imperative camera controller (snappy easeTo transitions, guarded until map & DEM terrain are ready)
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !cameraCommand) return;
+    if (
+      !map ||
+      !mapReady ||
+      !cameraCommand ||
+      lastExecutedCameraNonceRef.current === cameraCommand.nonce
+    ) {
+      return;
+    }
 
-    if (cameraCommand.type === 'overview') {
-      map.easeTo({
-        center: WOODSON_DEFAULT_VIEW.center,
-        zoom: WOODSON_DEFAULT_VIEW.zoom,
-        pitch: WOODSON_DEFAULT_VIEW.pitch,
-        bearing: WOODSON_DEFAULT_VIEW.bearing,
-        duration: 750,
-      });
-    } else if (cameraCommand.type === 'area') {
-      if (cameraCommand.bounds) {
-        const container = map.getContainer();
-        const w = Math.max(240, container.clientWidth);
-        const h = Math.max(240, container.clientHeight);
-        const raw = cameraCommand.padding ?? { top: 64, bottom: 64, left: 64, right: 64 };
-        let top = Math.max(24, raw.top);
-        let bottom = Math.max(24, raw.bottom);
-        let left = Math.max(24, raw.left);
-        let right = Math.max(24, raw.right);
+    const clampOffset = (offset?: [number, number]): [number, number] | undefined => {
+      if (!offset) return undefined;
+      const container = map.getContainer();
+      const maxX = Math.round(Math.max(240, container.clientWidth) * 0.28);
+      const maxY = Math.round(Math.max(240, container.clientHeight) * 0.28);
+      return [
+        Math.max(-maxX, Math.min(maxX, offset[0])),
+        Math.max(-maxY, Math.min(maxY, offset[1])),
+      ];
+    };
 
-        const maxHoriz = w * 0.65;
-        if (left + right > maxHoriz) {
-          const s = maxHoriz / (left + right);
-          left = Math.max(24, Math.round(left * s));
-          right = Math.max(24, Math.round(right * s));
-        }
+    const executeCamera = () => {
+      if (lastExecutedCameraNonceRef.current === cameraCommand.nonce) return;
+      lastExecutedCameraNonceRef.current = cameraCommand.nonce;
 
-        const maxVert = h * 0.68;
-        if (top + bottom > maxVert) {
-          const s = maxVert / (top + bottom);
-          top = Math.max(24, Math.round(top * s));
-          bottom = Math.max(24, Math.round(bottom * s));
-        }
-
-        map.fitBounds(cameraCommand.bounds, {
-          padding: { top, bottom, left, right },
-          maxZoom: 17.6,
-          bearing: map.getBearing(),
-          pitch: cameraCommand.pitch ?? map.getPitch(),
+      if (cameraCommand.type === 'overview') {
+        map.easeTo({
+          center: WOODSON_DEFAULT_VIEW.center,
+          zoom: WOODSON_DEFAULT_VIEW.zoom,
+          pitch: WOODSON_DEFAULT_VIEW.pitch,
+          bearing: WOODSON_DEFAULT_VIEW.bearing,
           duration: 750,
         });
-      } else if (cameraCommand.lat && cameraCommand.lng) {
+      } else if (cameraCommand.type === 'area') {
+        if (cameraCommand.bounds) {
+          const container = map.getContainer();
+          const w = Math.max(240, container.clientWidth);
+          const h = Math.max(240, container.clientHeight);
+          const raw = cameraCommand.padding ?? { top: 64, bottom: 64, left: 64, right: 64 };
+          let top = Math.max(24, raw.top);
+          let bottom = Math.max(24, raw.bottom);
+          let left = Math.max(24, raw.left);
+          let right = Math.max(24, raw.right);
+
+          const maxHoriz = w * 0.65;
+          if (left + right > maxHoriz) {
+            const s = maxHoriz / (left + right);
+            left = Math.max(24, Math.round(left * s));
+            right = Math.max(24, Math.round(right * s));
+          }
+
+          const maxVert = h * 0.68;
+          if (top + bottom > maxVert) {
+            const s = maxVert / (top + bottom);
+            top = Math.max(24, Math.round(top * s));
+            bottom = Math.max(24, Math.round(bottom * s));
+          }
+
+          map.fitBounds(cameraCommand.bounds, {
+            padding: { top, bottom, left, right },
+            maxZoom: 16.8,
+            bearing: map.getBearing(),
+            pitch: cameraCommand.pitch ?? Math.min(map.getPitch(), 48),
+            duration: 750,
+          });
+        } else if (cameraCommand.lat !== undefined && cameraCommand.lng !== undefined) {
+          const safeOffset = clampOffset(cameraCommand.offset);
+          map.easeTo({
+            center: [cameraCommand.lng, cameraCommand.lat],
+            zoom: Math.min(Math.max(map.getZoom(), cameraCommand.zoom ?? 16.2), 16.8),
+            bearing: map.getBearing(),
+            pitch: cameraCommand.pitch ?? Math.min(map.getPitch(), 48),
+            ...(safeOffset ? { offset: safeOffset } : {}),
+            duration: 700,
+          });
+        }
+      } else if (
+        cameraCommand.type === 'route' &&
+        cameraCommand.lat !== undefined &&
+        cameraCommand.lng !== undefined
+      ) {
+        const safeOffset = clampOffset(cameraCommand.offset);
         map.easeTo({
           center: [cameraCommand.lng, cameraCommand.lat],
-          zoom: Math.max(map.getZoom(), cameraCommand.zoom ?? 16.5),
-          bearing: map.getBearing(),
-          pitch: cameraCommand.pitch ?? map.getPitch(),
-          duration: 700,
+          zoom: Math.min(Math.max(map.getZoom(), cameraCommand.zoom ?? 16.4), 17.0),
+          pitch: cameraCommand.pitch ?? Math.min(map.getPitch(), 46),
+          ...(safeOffset ? { offset: safeOffset } : {}),
+          duration: 650,
         });
+      } else if (
+        cameraCommand.type === 'point' &&
+        cameraCommand.lat !== undefined &&
+        cameraCommand.lng !== undefined
+      ) {
+        const safeOffset = clampOffset(cameraCommand.offset);
+        map.easeTo({
+          center: [cameraCommand.lng, cameraCommand.lat],
+          zoom: Math.min(Math.max(map.getZoom(), cameraCommand.zoom ?? 16.3), 16.8),
+          pitch: cameraCommand.pitch ?? Math.min(map.getPitch(), 48),
+          ...(safeOffset ? { offset: safeOffset } : {}),
+          duration: 650,
+        });
+      } else if (cameraCommand.type === 'toggleTilt') {
+        const curPitch = map.getPitch();
+        map.easeTo({ pitch: curPitch > 20 ? 0 : 58, duration: 480 });
+      } else if (cameraCommand.type === 'resetNorth') {
+        map.easeTo({ bearing: 0, pitch: 52, duration: 500 });
       }
-    } else if (cameraCommand.type === 'route' && cameraCommand.lat && cameraCommand.lng) {
-      map.easeTo({
-        center: [cameraCommand.lng, cameraCommand.lat],
-        zoom: Math.max(map.getZoom(), cameraCommand.zoom ?? 17.5),
-        pitch: cameraCommand.pitch ?? map.getPitch(),
-        duration: 600,
-      });
-    } else if (cameraCommand.type === 'point' && cameraCommand.lat && cameraCommand.lng) {
-      map.easeTo({
-        center: [cameraCommand.lng, cameraCommand.lat],
-        zoom: Math.max(map.getZoom(), cameraCommand.zoom ?? 16.3),
-        pitch: cameraCommand.pitch ?? map.getPitch(),
-        duration: 650,
-      });
-    } else if (cameraCommand.type === 'toggleTilt') {
-      const curPitch = map.getPitch();
-      map.easeTo({ pitch: curPitch > 20 ? 0 : 58, duration: 480 });
-    } else if (cameraCommand.type === 'resetNorth') {
-      map.easeTo({ bearing: 0, pitch: 52, duration: 500 });
+    };
+
+    const targetsCoord =
+      (cameraCommand.type === 'route' ||
+        cameraCommand.type === 'point' ||
+        (cameraCommand.type === 'area' && !cameraCommand.bounds)) &&
+      cameraCommand.lat !== undefined &&
+      cameraCommand.lng !== undefined;
+
+    if (
+      targetsCoord &&
+      map.queryTerrainElevation([cameraCommand.lng!, cameraCommand.lat!]) === null
+    ) {
+      let called = false;
+      const runOnce = () => {
+        if (called) return;
+        called = true;
+        map.off('idle', runOnce);
+        window.clearTimeout(timer);
+        executeCamera();
+      };
+      const timer = window.setTimeout(runOnce, 900);
+      map.once('idle', runOnce);
+      return () => {
+        called = true;
+        map.off('idle', runOnce);
+        window.clearTimeout(timer);
+      };
     }
-  }, [cameraCommand]);
+
+    executeCamera();
+  }, [cameraCommand, mapReady]);
 
   return (
     <div className="relative h-full w-full overflow-hidden bg-[#090d16]">
