@@ -1043,7 +1043,7 @@ export function App() {
               {show3dMenu && (
                 <div className="absolute right-0 top-8 z-40 w-64 rounded-2xl border border-cyan-400/35 bg-slate-950/95 p-2 shadow-2xl backdrop-blur-xl">
                   <div className="mb-1.5 flex items-center justify-between px-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-                    <span>Sample 3D Rock Replicas</span>
+                    <span>3D Rock Scans</span>
                     <button
                       type="button"
                       onClick={() => setShow3dMenu(false)}
