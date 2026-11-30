@@ -249,6 +249,7 @@ export function buildSampleBoulderMesh(
 
 export interface SampledRoutePath {
   positions: number[];
+  sampledPoints: THREE.Vector3[];
   startPoint: THREE.Vector3;
   topPoint: THREE.Vector3;
   startNormal: THREE.Vector3;
@@ -258,6 +259,7 @@ export interface BuiltRouteVisual {
   group: THREE.Group;
   selectedGroup: THREE.Group;
   unselectedGroup: THREE.Group;
+  sampledPoints: THREE.Vector3[];
   startPoint: THREE.Vector3;
   startNormal: THREE.Vector3;
   lineMaterials: LineMaterial[];
@@ -398,6 +400,44 @@ export function sampleRouteSurfaceOnMesh(
 
   return {
     positions,
+    sampledPoints,
+    startPoint: sampledPoints[0].clone(),
+    topPoint: sampledPoints[sampledPoints.length - 1].clone(),
+    startNormal,
+  };
+}
+
+/**
+ * Builds a sampled spline path directly from exact 3D surface coordinates in normalized rock space,
+ * matching Draw Mode's centripetal Catmull-Rom curve without radial raycasting.
+ */
+export function buildPathFromExactPoints(
+  points: [number, number, number][],
+  cameraAngle: [number, number, number]
+): SampledRoutePath | null {
+  if (points.length < 2) return null;
+
+  const vecPoints = points.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+  const curve = new THREE.CatmullRomCurve3(vecPoints, false, 'centripetal', 0.35);
+  const sampleCount = Math.max(32, vecPoints.length * 16);
+  const sampledPoints = curve.getPoints(sampleCount);
+
+  const positions: number[] = [];
+  for (const p of sampledPoints) {
+    positions.push(p.x, p.y, p.z);
+  }
+
+  const az = THREE.MathUtils.degToRad(cameraAngle[0]);
+  const el = THREE.MathUtils.degToRad(cameraAngle[1]);
+  const startNormal = new THREE.Vector3(
+    Math.cos(el) * Math.sin(az),
+    Math.sin(el),
+    Math.cos(el) * Math.cos(az)
+  ).normalize();
+
+  return {
+    positions,
+    sampledPoints,
     startPoint: sampledPoints[0].clone(),
     topPoint: sampledPoints[sampledPoints.length - 1].clone(),
     startNormal,
@@ -466,6 +506,7 @@ export function buildRouteVisualFromPath(
     group,
     selectedGroup,
     unselectedGroup,
+    sampledPoints: path.sampledPoints,
     startPoint: path.startPoint,
     startNormal: path.startNormal,
     lineMaterials,
@@ -473,11 +514,12 @@ export function buildRouteVisualFromPath(
 }
 
 /**
- * Renders user-drawn hold markers and an outlined 2D cyan topo line in Draw Mode.
+ * Renders user-drawn hold markers and an outlined 2D topo line in Draw Mode.
  */
 export function buildDrawnLine2(
   points: THREE.Vector3[],
-  resolution: THREE.Vector2
+  resolution: THREE.Vector2,
+  colorHex = '#22d3ee'
 ): { group: THREE.Group; lineMaterials: LineMaterial[] } {
   const group = new THREE.Group();
   const lineMaterials: LineMaterial[] = [];
@@ -495,7 +537,7 @@ export function buildDrawnLine2(
     const passes = [
       { color: '#090d16', linewidth: 8.5, opacity: 0.88, renderOrder: 30 },
       { color: '#ffffff', linewidth: 6.0, opacity: 1.0, renderOrder: 31 },
-      { color: '#22d3ee', linewidth: 3.4, opacity: 1.0, renderOrder: 32 },
+      { color: colorHex, linewidth: 3.4, opacity: 1.0, renderOrder: 32 },
     ];
     for (const pass of passes) {
       const { line, material } = makeLine2Pass(
@@ -512,7 +554,7 @@ export function buildDrawnLine2(
   }
 
   for (let i = 0; i < points.length; i++) {
-    const marker = createMarkerSprite('#22d3ee', '#ffffff', true);
+    const marker = createMarkerSprite(colorHex, '#ffffff', true);
     marker.position.copy(points[i]);
     marker.scale.setScalar(i === 0 ? 0.1 : 0.075);
     marker.renderOrder = 33;
@@ -520,4 +562,107 @@ export function buildDrawnLine2(
   }
 
   return { group, lineMaterials };
+}
+
+/**
+ * Builds a minimal 5'10" climber silhouette and 3x4 ft crashpad at the boulder base
+ * scaled proportionally to the boulder's real-world height so scale is immediately clear.
+ */
+export function buildScaleReference(
+  heightFtStr: string,
+  rockBox: THREE.Box3
+): THREE.Group {
+  const group = new THREE.Group();
+  const parsedFt = parseFloat(heightFtStr);
+  const rockHeightFt = Number.isFinite(parsedFt) && parsedFt > 0 ? parsedFt : 18;
+  const rockHeightUnits = Math.max(0.5, rockBox.max.y - rockBox.min.y);
+  const unitsPerFoot = rockHeightUnits / rockHeightFt;
+
+  const climberHeight = 5.83 * unitsPerFoot; // 5'10"
+  const x = rockBox.min.x - 0.55;
+  const z = Math.max(0.4, rockBox.max.z * 0.45);
+
+  const figMat = new THREE.MeshStandardMaterial({
+    color: 0x38bdf8,
+    emissive: 0x0284c7,
+    emissiveIntensity: 0.35,
+    roughness: 0.45,
+    transparent: true,
+    opacity: 0.82,
+  });
+
+  // Crashpad (4 ft x 3 ft x 5 in)
+  const padH = 0.42 * unitsPerFoot;
+  const padMesh = new THREE.Mesh(
+    new THREE.BoxGeometry(4 * unitsPerFoot, padH, 3 * unitsPerFoot),
+    new THREE.MeshStandardMaterial({
+      color: 0x1e293b,
+      roughness: 0.85,
+    })
+  );
+  padMesh.position.set(x + 2.6 * unitsPerFoot, padH / 2, z);
+  padMesh.castShadow = true;
+  padMesh.receiveShadow = true;
+  group.add(padMesh);
+
+  // Stylized 5'10" climber silhouette standing beside the crashpad
+  const headR = climberHeight * 0.095;
+  const torsoH = climberHeight * 0.38;
+  const legH = climberHeight * 0.44;
+
+  const legGeom = new THREE.CylinderGeometry(
+    climberHeight * 0.045,
+    climberHeight * 0.038,
+    legH,
+    10
+  );
+  const leftLeg = new THREE.Mesh(legGeom, figMat);
+  leftLeg.position.set(x - climberHeight * 0.055, legH / 2, z);
+  const rightLeg = new THREE.Mesh(legGeom, figMat);
+  rightLeg.position.set(x + climberHeight * 0.055, legH / 2, z);
+
+  const torso = new THREE.Mesh(
+    new THREE.CylinderGeometry(
+      climberHeight * 0.11,
+      climberHeight * 0.085,
+      torsoH,
+      12
+    ),
+    figMat
+  );
+  torso.position.set(x, legH + torsoH / 2, z);
+
+  const head = new THREE.Mesh(new THREE.SphereGeometry(headR, 14, 14), figMat);
+  head.position.set(x, legH + torsoH + headR * 1.15, z);
+
+  group.add(leftLeg, rightLeg, torso, head);
+
+  // Crisp label sprite above silhouette
+  const canvas = document.createElement('canvas');
+  canvas.width = 256;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d')!;
+  ctx.fillStyle = 'rgba(9, 13, 22, 0.88)';
+  ctx.strokeStyle = 'rgba(56, 189, 248, 0.75)';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(8, 10, 240, 44, 22);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#e0f2fe';
+  ctx.font = 'bold 20px system-ui, -apple-system, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(`5'10" climber • ${rockHeightFt} ft rock`, 128, 33);
+
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })
+  );
+  sprite.position.set(x, climberHeight + 0.28, z);
+  sprite.scale.set(1.25, 0.31, 1);
+  group.add(sprite);
+
+  return group;
 }

@@ -11,6 +11,8 @@ export interface RockRouteOverlay {
   cameraAngle: [number, number, number];
   /** Normalized 3D ray directions from boulder core to guide surface-snapped tube points */
   guideDirs: [number, number, number][];
+  /** Exact 3D surface coordinates in normalized rock space (used by Draw & Save to bypass radial raycasting) */
+  points?: [number, number, number][];
 }
 
 export interface RockModelEntry {
@@ -31,12 +33,12 @@ export const ROCK_MODELS: RockModelEntry[] = [
     id: 'robbins-boulder-model',
     areaId: 'robbins-boulder',
     areaName: 'Robbins Boulder',
-    title: 'Robbins Boulder',
+    title: 'Robbins Crack Boulder',
     preset: 'robbins',
-    glbUrl: `${import.meta.env.BASE_URL}models/namaqualand_boulder_02/namaqualand_boulder_02_2k.gltf`,
+    glbUrl: `${import.meta.env.BASE_URL}models/robbins_crack.glb`,
     heightFt: '24 ft',
     aspectNote: 'West / South-West granite faces • Afternoon sun',
-    captureNote: 'Real CC0 2K photogrammetry rock scan (Poly Haven) — drop your own Mt. Woodson .glb scan anytime',
+    captureNote: 'Real Mount Woodson photogrammetry scan (Robbins Boulder) — use Draw mode to plot or refine route lines',
     routes: [
       {
         routeId: 'mp-robbins-boulder-robbins-crack-169',
@@ -45,47 +47,41 @@ export const ROCK_MODELS: RockModelEntry[] = [
         type: 'Trad',
         color: '#a855f7',
         description: 'Classic Mount Woodson finger-to-hand splitter straight up the central granite seam.',
-        cameraAngle: [10, 18, 5.2],
-        guideDirs: [
-          [-0.08, -0.78, 0.95],
-          [-0.05, -0.4, 1.0],
-          [-0.02, 0.0, 1.0],
-          [0.02, 0.42, 0.96],
-          [0.04, 0.8, 0.85],
-          [0.02, 1.05, 0.45],
+        cameraAngle: [-72, 5, 5.1],
+        guideDirs: [],
+        points: [
+          [0.136, 1.168, 0.601],
+          [0.113, 1.958, 0.674],
+          [0.041, 2.582, 0.605],
         ],
       },
-      {
-        routeId: 'mp-robbins-boulder-open-project-the-rail-project-166',
-        name: 'The Rail Project',
-        grade: 'V7',
-        type: 'Boulder',
-        color: '#10b981',
-        description: 'Low sit start into diagonal crimpy granite rail traversing the steep right prow.',
-        cameraAngle: [52, 14, 5.1],
-        guideDirs: [
-          [0.45, -0.82, 0.8],
-          [0.62, -0.48, 0.72],
-          [0.78, -0.1, 0.65],
-          [0.82, 0.28, 0.52],
-          [0.72, 0.68, 0.35],
-          [0.48, 0.98, 0.15],
-        ],
-      },
+    ],
+  },
+  {
+    id: 'robbins-triple-cracks-model',
+    areaId: 'robbins-boulder',
+    areaName: 'Robbins Boulder',
+    title: 'Triple Cracks Boulder',
+    preset: 'robbins',
+    glbUrl: `${import.meta.env.BASE_URL}models/robbins_triple_cracks.glb`,
+    heightFt: '18 ft',
+    aspectNote: 'Robbins Boulder Area • Slabby roadside crack section',
+    captureNote: 'Real Mount Woodson photogrammetry scan (Triple Cracks) — use Draw mode to plot or refine route lines',
+    routes: [
       {
         routeId: 'kml-robbins-boulder-triple-cracks-8-289',
-        name: 'Triple Cracks',
+        name: 'Triple Cracks 8',
         grade: '5.5-',
-        type: 'TR',
-        color: '#38bdf8',
-        description: 'Moderate slabby cracks on the left side of the formation, great warm-up line.',
-        cameraAngle: [-42, 22, 5.3],
-        guideDirs: [
-          [-0.75, -0.78, 0.7],
-          [-0.78, -0.4, 0.68],
-          [-0.72, 0.05, 0.65],
-          [-0.64, 0.48, 0.6],
-          [-0.48, 0.88, 0.42],
+        type: 'Trad',
+        color: '#a855f7',
+        description: 'Moderate slabby cracks directly off the road in the Robbins Boulder area, great warm-up line.',
+        cameraAngle: [0, 12, 4.9],
+        guideDirs: [],
+        points: [
+          [-0.179, 0.158, -0.038],
+          [-0.146, 0.664, -0.007],
+          [-0.057, 1.217, 0.033],
+          [-0.03, 1.908, -0.11],
         ],
       },
     ],
@@ -215,6 +211,167 @@ export const ROCK_MODELS: RockModelEntry[] = [
       },
     ],
   },
+  {
+    id: 'practice-boulder-model',
+    areaId: 'practice-boulder',
+    areaName: 'Practice Boulder',
+    title: 'Practice Boulder',
+    preset: 'robbins',
+    glbUrl: `${import.meta.env.BASE_URL}models/practice_boulder.glb`,
+    heightFt: '12 ft',
+    aspectNote: 'Roadside warm-up boulder • Easy approach off the main road',
+    captureNote: 'Real Mount Woodson photogrammetry scan (Practice Boulder) — click Trace Line to plot routes',
+    routes: [
+      {
+        routeId: 'mp-practice-boulder-boulder-one-mantle-148',
+        name: 'Boulder One Mantle',
+        grade: 'V0',
+        type: 'Boulder',
+        color: '#10b981',
+        description: 'Classic warm-up mantle problem on the roadside Practice Boulder.',
+        cameraAngle: [12, 18, 5.0],
+        guideDirs: [],
+      },
+      {
+        routeId: 'mp-practice-boulder-problem-a-151',
+        name: 'Problem A',
+        grade: 'V0',
+        type: 'Boulder',
+        color: '#10b981',
+        description: 'Easy warm-up boulder problem on positive granite features.',
+        cameraAngle: [8, 2, 5],
+        guideDirs: [],
+        points: [
+          [0.113, 0.265, 0.622],
+          [-0.002, 0.624, 0.503],
+          [0.029, 0.992, 0.311],
+          [0.355, 0.948, 0.335],
+          [0.477, 1.473, 0.171],
+          [0.248, 1.847, 0.08],
+        ],
+      },
+      {
+        routeId: 'mp-practice-boulder-problem-b-152',
+        name: 'Problem B',
+        grade: 'V0',
+        type: 'Boulder',
+        color: '#10b981',
+        description: 'Moderate warm-up problem adjacent to Problem A.',
+        cameraAngle: [0, 20, 5.0],
+        guideDirs: [],
+      },
+      {
+        routeId: 'mp-practice-boulder-problem-c-153',
+        name: 'Problem C',
+        grade: 'V1',
+        type: 'Boulder',
+        color: '#10b981',
+        description: 'Steeper V1 warm-up line on the Practice Boulder.',
+        cameraAngle: [32, 18, 5.0],
+        guideDirs: [],
+      },
+      {
+        routeId: 'mp-practice-boulder-wide-crack-155',
+        name: 'Wide Crack',
+        grade: '5.7',
+        type: 'TR',
+        color: '#38bdf8',
+        description: 'Top-rope crack on the roadside boulder formation.',
+        cameraAngle: [-42, 20, 5.1],
+        guideDirs: [],
+      },
+    ],
+  },
+  {
+    id: 'lizard-corner-model',
+    areaId: 'seminar-wall-area',
+    areaName: 'Seminar Wall Area',
+    title: 'Lizard Corner Boulder',
+    preset: 'out-of-sight',
+    glbUrl: `${import.meta.env.BASE_URL}models/lizard_corner.glb`,
+    heightFt: '14 ft',
+    aspectNote: 'Seminar Wall Area • South arête boulder',
+    captureNote: 'Real Mount Woodson photogrammetry scan (Lizard Corner) — click Trace Line to plot routes',
+    routes: [
+      {
+        routeId: 'mp-seminar-wall-area-lizard-corner-190',
+        name: 'Lizard Corner',
+        grade: 'V3',
+        type: 'Boulder',
+        color: '#10b981',
+        description: 'Follow edges up and left to a knob and a mantle on the South arête of the Seminar Wall Area boulder.',
+        cameraAngle: [-40, 17, 3.7],
+        guideDirs: [],
+        points: [
+          [0.196, 0.903, 0.513],
+          [-0.044, 1.128, 0.654],
+          [-0.164, 1.325, 0.657],
+          [-0.283, 1.435, 0.62],
+          [-0.452, 1.596, 0.584],
+          [-0.392, 1.945, 0.267],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'elephant-boulder-model',
+    areaId: 'elephant-boulder',
+    areaName: 'Elephant Boulder',
+    title: 'Elephant Boulder',
+    preset: 'robbins',
+    glbUrl: `${import.meta.env.BASE_URL}models/elephant_boulder.glb`,
+    heightFt: '16 ft',
+    aspectNote: 'Near Water Tank • Roadside granite boulder',
+    captureNote: 'Real Mount Woodson photogrammetry scan (Elephant Boulder) — click Trace Line to plot routes',
+    routes: [
+      {
+        routeId: 'mp-masters-of-the-universe-elephant-s-trunk-82',
+        name: "Elephant's Trunk",
+        grade: '5.10a',
+        type: 'Boulder',
+        color: '#10b981',
+        description: 'Roadside hand crack & sit start near the Water Tank on the right side of the road.',
+        cameraAngle: [-62, 2, 5.1],
+        guideDirs: [],
+        points: [
+          [-0.797, 0.39, 0.119],
+          [-0.925, 0.744, 0.309],
+          [-1.06, 1.27, 0.302],
+          [-0.954, 1.859, 0.23],
+          [-0.886, 2.071, 0.169],
+        ],
+      },
+      {
+        routeId: 'mp-masters-of-the-universe-elephant-s-face-81',
+        name: "Elephant's Face",
+        grade: '5.10a',
+        type: 'Boulder',
+        color: '#10b981',
+        description: "Decent edges into a juggy top out to the left of Elephant's Trunk on the same boulder.",
+        cameraAngle: [-130, 18, 5.1],
+        guideDirs: [
+          [-0.655, -0.626, -0.423],
+          [-0.779, 0.255, -0.572],
+          [-0.628, 0.598, -0.497],
+        ],
+      },
+      {
+        routeId: 'kml-elephant-boulder-face-201',
+        name: '5.6 Face',
+        grade: '5.6',
+        type: 'TR',
+        color: '#38bdf8',
+        description: 'Featured moderate face climb on Elephant Boulder.',
+        cameraAngle: [33, 2, 5.1],
+        guideDirs: [
+          [0.61, -0.735, 0.298],
+          [0.715, -0.476, 0.512],
+          [0.723, 0.678, -0.131],
+          [0.172, 0.978, -0.12],
+        ],
+      },
+    ],
+  },
 ];
 
 export const HAS_3D_MODEL_AREA_IDS = new Set(ROCK_MODELS.map((m) => m.areaId));
@@ -230,6 +387,10 @@ export function getRockModelById(modelId: string): RockModelEntry | undefined {
 
 export function getRockModelForArea(areaId: string): RockModelEntry | undefined {
   return ROCK_MODELS.find((m) => m.areaId === areaId);
+}
+
+export function getRockModelsForArea(areaId: string): RockModelEntry[] {
+  return ROCK_MODELS.filter((m) => m.areaId === areaId);
 }
 
 export function getRockModelForRoute(

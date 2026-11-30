@@ -12,7 +12,7 @@ import {
   StickyNote,
 } from 'lucide-react';
 import type { RouteWithDisplayCoords } from '../types/climbing';
-import { CLIMB_TYPE_META, formatStars } from '../utils/grades';
+import { ALL_CLIMB_TYPES, CLIMB_TYPE_META, formatStars } from '../utils/grades';
 
 interface RouteDetailCardProps {
   route: RouteWithDisplayCoords;
@@ -20,6 +20,7 @@ interface RouteDetailCardProps {
   isTicked: boolean;
   note: string;
   has3dModel?: boolean;
+  distanceLabel?: string | null;
   onOpen3dModel?: () => void;
   onToggleFavorite: (id: string) => void;
   onToggleTick: (id: string) => void;
@@ -34,6 +35,7 @@ export function RouteDetailCard({
   isTicked,
   note,
   has3dModel = false,
+  distanceLabel = null,
   onOpen3dModel,
   onToggleFavorite,
   onToggleTick,
@@ -87,17 +89,19 @@ export function RouteDetailCard({
       </div>
 
       <div className="flex flex-wrap items-center gap-1.5">
-        {route.types.map((t) => {
-          const meta = CLIMB_TYPE_META[t];
-          return (
-            <span
-              key={t}
-              className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.bgClass} ${meta.textClass} ${meta.borderClass}`}
-            >
-              {meta.label}
-            </span>
-          );
-        })}
+        {[...route.types]
+          .sort((a, b) => ALL_CLIMB_TYPES.indexOf(a) - ALL_CLIMB_TYPES.indexOf(b))
+          .map((t) => {
+            const meta = CLIMB_TYPE_META[t];
+            return (
+              <span
+                key={t}
+                className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold ${meta.bgClass} ${meta.textClass} ${meta.borderClass}`}
+              >
+                {meta.label}
+              </span>
+            );
+          })}
         {route.stars > 0 && (
           <span className="rounded-md border border-amber-400/20 bg-amber-500/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
             {formatStars(route.stars)} ({route.stars.toFixed(1)})
@@ -121,6 +125,7 @@ export function RouteDetailCard({
             src={route.imageUrl}
             alt={route.name}
             loading="lazy"
+            referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className="max-h-48 w-full object-cover"
           />
@@ -142,6 +147,11 @@ export function RouteDetailCard({
           >
             {route.hasExactGps ? 'Exact Pin' : 'Area Pin'}
           </span>
+          {distanceLabel && (
+            <span className="rounded bg-sky-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-sky-300">
+              {distanceLabel}
+            </span>
+          )}
         </div>
         <button
           type="button"

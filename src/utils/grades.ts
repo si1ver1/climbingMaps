@@ -104,6 +104,31 @@ export function formatStars(stars: number): string {
   return '★'.repeat(full) + (half ? '½' : '');
 }
 
+export function haversineMeters(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number
+): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const p1 = toRad(lat1);
+  const p2 = toRad(lat2);
+  const dp = toRad(lat2 - lat1);
+  const dl = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dp / 2) * Math.sin(dp / 2) +
+    Math.cos(p1) * Math.cos(p2) * Math.sin(dl / 2) * Math.sin(dl / 2);
+  return 2 * 6371000 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export function formatDistance(meters: number): string {
+  const miles = meters / 1609.344;
+  if (miles < 0.2) {
+    return `${Math.round(meters * 3.28084)} ft`;
+  }
+  return `${miles.toFixed(miles < 10 ? 2 : 1)} mi`;
+}
+
 /**
  * Fans co-located routes on the same boulder/area slightly (~3-6m spiral)
  * so individual route pins never overlap completely at high zoom.

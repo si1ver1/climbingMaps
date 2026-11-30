@@ -2,7 +2,7 @@ export type ClimbType = 'Boulder' | 'TR' | 'Sport' | 'Trad' | 'Aid';
 
 export type GradeBracket = 'all' | 'easy' | 'moderate' | 'hard';
 
-export type RouteSortOption = 'stars' | 'grade-asc' | 'grade-desc' | 'name';
+export type RouteSortOption = 'stars' | 'grade-asc' | 'grade-desc' | 'name' | 'nearest';
 
 export interface ClimbingArea {
   id: string;

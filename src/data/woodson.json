@@ -9,7 +9,7 @@
     "mpBlocked": false,
     "theCragBlocked": false,
     "areaCount": 53,
-    "routeCount": 830,
+    "routeCount": 821,
     "poiCount": 9,
     "kmlPointCount": 544,
     "bounds": {
@@ -27,7 +27,7 @@
       "lat": 32.993909,
       "lng": -116.967518,
       "elevationFt": null,
-      "routeCount": 75,
+      "routeCount": 74,
       "typesSummary": {
         "Boulder": 21,
         "Trad": 2,
@@ -179,11 +179,11 @@
       "lat": 33.00765,
       "lng": -116.96947,
       "elevationFt": null,
-      "routeCount": 27,
+      "routeCount": 26,
       "typesSummary": {
         "Boulder": 6,
         "Trad": 2,
-        "TR": 23,
+        "TR": 22,
         "Sport": 4,
         "Aid": 0
       },
@@ -236,15 +236,15 @@
       "lat": 33.007604,
       "lng": -116.982534,
       "elevationFt": null,
-      "routeCount": 25,
+      "routeCount": 23,
       "typesSummary": {
-        "Boulder": 10,
+        "Boulder": 8,
         "Trad": 5,
         "TR": 13,
         "Sport": 0,
         "Aid": 0
       },
-      "gradeRange": "V0\u2013V2 / 5.5\u20135.11",
+      "gradeRange": "V0\u2013V2 / 5.4\u20135.11",
       "mpUrl": "https://www.mountainproject.com/area/109819064/the-yoav-cracks",
       "theCragUrl": "https://www.thecrag.com/en/climbing/united-states/mount-woodson"
     },
@@ -293,9 +293,9 @@
       "lat": 33.008053,
       "lng": -116.966397,
       "elevationFt": null,
-      "routeCount": 18,
+      "routeCount": 17,
       "typesSummary": {
-        "Boulder": 14,
+        "Boulder": 13,
         "Trad": 2,
         "TR": 3,
         "Sport": 0,
@@ -483,9 +483,9 @@
       "lat": 33.003561,
       "lng": -116.989097,
       "elevationFt": null,
-      "routeCount": 20,
+      "routeCount": 18,
       "typesSummary": {
-        "Boulder": 10,
+        "Boulder": 9,
         "Trad": 4,
         "TR": 8,
         "Sport": 0,
@@ -540,11 +540,11 @@
       "lat": 33.00565,
       "lng": -116.965933,
       "elevationFt": null,
-      "routeCount": 8,
+      "routeCount": 7,
       "typesSummary": {
         "Boulder": 3,
         "Trad": 2,
-        "TR": 5,
+        "TR": 4,
         "Sport": 0,
         "Aid": 0
       },
@@ -578,11 +578,11 @@
       "lat": 33.006308,
       "lng": -116.961452,
       "elevationFt": null,
-      "routeCount": 10,
+      "routeCount": 9,
       "typesSummary": {
         "Boulder": 3,
         "Trad": 0,
-        "TR": 8,
+        "TR": 7,
         "Sport": 2,
         "Aid": 0
       },
@@ -1199,7 +1199,7 @@
     },
     {
       "id": "mp-masters-of-the-universe-blind-faith-79",
-      "name": "blind faith",
+      "name": "Blind Faith",
       "areaId": "masters-of-the-universe",
       "areaName": "Masters of the Universe",
       "subArea": "Masters of the Universe",
@@ -1456,7 +1456,8 @@
       "areaName": "Adams Boulder",
       "subArea": "Adams Boulder",
       "types": [
-        "TR"
+        "TR",
+        "Trad"
       ],
       "grade": "5.8",
       "gradeSort": 208.0,
@@ -1466,8 +1467,8 @@
       "lat": 33.00145,
       "lng": -116.98362,
       "hasExactGps": true,
-      "description": "",
-      "imageUrl": null,
+      "description": "Type: Trad, 18 ft (5 m)\nFA: Michael Lepiere March 8, 2021\nDescription\nAmazing gently overhanging split from tight hands to fists in bullet stone. Reminiscent of Rockwork, but easier and cleaner.\nLocation\n33.0014600, -116.9836330\nProtection\nNice flat landing",
+      "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZgESe7u51cz5gzcFF4lycElCtjr8XHJyeDd4IWwtwUjZ6syAp_Fy-ST0JV6rjxZVumfO1m-CXLH7R--V6jBJMNRDZFpDk5rnhJsylgbT42gZ3ntzsfAhgOtwjZZdAE5pwdMSZKlSEMWjAmPMPqkAXMAYw3VkP3VNfSam-KS9D6-cim_r8zRZ4heNyUxvHWxFX2HxwzACjKdI0Ea1r38_YERZz8waNzdFBUGyDXP8VGIYcXUiZe-GcIjJ-c?fife=s16383",
       "mpUrl": "https://www.mountainproject.com/route/125475260/adams-corner"
     },
     {
@@ -1867,8 +1868,8 @@
       "stars": 4.0,
       "pitches": 1,
       "lengthFt": null,
-      "lat": 33.007008,
-      "lng": -116.964553,
+      "lat": 33.006804,
+      "lng": -116.964353,
       "hasExactGps": true,
       "description": "Description\nA beautiful thin crack up a less than vertical face. Solid feet are hard to come by in places. Eases up near the top. The start could vary in difficulty if you try doing it static vs dynamic.\nLocation\nHead downhill down a trail 50' before the trail that leads to the Seminar Wall. A ways down on a very large boulder.\nProtection\nRappel anchor. Solo up a 5.7 low angle slab around the climbers' right side of the climb to set it up. Good warm up for the business.",
       "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZj0H2DrqX0OxcN3Yy1hEYjoP-9xaFVHJJH206WvcwFe-lt2Jf_gI55NVZa4HlugAKgUZvJw-yrfYAYdAPsF8owGO55lIRUXqARINcNbMtWWhQKhVGvBIX6D-_KK-D5svPQHcevS5qTfFiu_DyRmR6pLjKnAWcGeoLXxRUDpZNNc5fmyQkyWfiI9ZiJAxzg7Fs1jpC2Yi43YKbtUubTASCRLlgMp3J4pLS0qpz2qDzGko1uKANe3_pjc7rM?fife=s16383",
@@ -4197,7 +4198,7 @@
     },
     {
       "id": "kml-the-school-yard-area-bolted-face-climbs-11c-10a-217",
-      "name": "bolted face climbs 11c/10a",
+      "name": "Bolted Face Climbs 11c/10a",
       "areaId": "the-school-yard-area",
       "areaName": "The School Yard Area",
       "subArea": "The School Yard Area",
@@ -5046,18 +5047,20 @@
       "areaName": "The Cave Area",
       "subArea": "Right side of the Road",
       "types": [
-        "TR"
+        "TR",
+        "Trad",
+        "Sport"
       ],
       "grade": "5.10d",
       "gradeSort": 210.85,
-      "stars": 3.0,
+      "stars": 4.0,
       "pitches": 1,
       "lengthFt": null,
       "lat": 33.008387,
       "lng": -116.96917,
       "hasExactGps": true,
       "description": "Thin Fingers\nJust before one gets to The Cave area, on the right is a thin fingers crack (the lower half obscured by other boulders). This is the deceptively hard Digit's Delight. It approached from either side, as it rests in the middle of the forthcoming switchback.\nProtection\nTR, bolts",
-      "imageUrl": null,
+      "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZhNmI6dQxree8XrXiKt3s0L1J6drCaigrJSw25qKduf4x1WmkFWEUaYcyufr0Xc7wNDWnsvnJ0iKIGKU3n2UUbDMjNSfoUvTvPnjhgQdCANW5RfV4PGHiEyH5PjvafgyyBbNDF7GyGRDCeSPx9gvvzh6hUFdw-sEgzlS02GtX9EsdwGeYBSF8TN6cIOV34Y9-KVmpOIyYqir7ZsFcwydjalRQfICrTW5O181hgQJqOS9FfWBHn4Ztdb2gY?fife=s16383",
       "mpUrl": "https://www.mountainproject.com/route/105796703/digits-delight"
     },
     {
@@ -6458,7 +6461,8 @@
       "areaName": "Mount Woodson South",
       "subArea": "K-2",
       "types": [
-        "TR"
+        "TR",
+        "Boulder"
       ],
       "grade": "5.12",
       "gradeSort": 212.0,
@@ -6468,8 +6472,8 @@
       "lat": 32.99482,
       "lng": -116.96067,
       "hasExactGps": true,
-      "description": "",
-      "imageUrl": null,
+      "description": "FA Randy Levitt",
+      "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZgcvyII5KKdimK2y9rQG98-Hl1yvrjv7Z5CzM2ngcR5twxoviHnufu0BPrhxXystKkl-s-qp8dJhevKIbD1mtQAzsuFUDqYTVhKcwCLnnVSIVLHJRvQJQXWMzDaX8DaDB0DuWBgvN6FbqMf_5YvQzUKvO_5pQDCMoggUFN00dLGk7Ay9K31pObPdMseCq8_jAgWMHrs6YZOHGMonhKcTATSbs9HBjxqQeDcnIM-FB_3g96-xBUfTkpfmSo?fife=s16383",
       "mpUrl": "https://www.mountainproject.com/route/121584975/rainbows-end"
     },
     {
@@ -9357,7 +9361,7 @@
     },
     {
       "id": "mp-mount-woodson-south-unknown-5-7-fingercrack-540",
-      "name": "unknown 5.7 fingercrack",
+      "name": "Unknown 5.7 Fingercrack",
       "areaId": "mount-woodson-south",
       "areaName": "Mount Woodson South",
       "subArea": "New Sub-Area 1",
@@ -11299,7 +11303,9 @@
       "areaName": "Hear My Train A Comin' Boulder",
       "subArea": "Hear My Train A Comin' Boulder",
       "types": [
-        "TR"
+        "TR",
+        "Sport",
+        "Boulder"
       ],
       "grade": "5.10c/d",
       "gradeSort": 210.6,
@@ -11310,7 +11316,7 @@
       "lng": -116.96139,
       "hasExactGps": true,
       "description": "I Hear My Train Acomin\u2019 Boulder (GPS= 00\u201922.79\u201d 57\u201941.30\u201d) in the trees above road\n5 V1 Scream Seam- left of Train, bad landing (long slings/ 2nd rope or small gear anchor)\n5.11C/V3otd**** I Hear My Train Acomin\u2019- classic overhanging thin fingers to easy dihedral on N side (2bolt anchor) FA- John Bachar 1974 (onsite and solo)\n5.10+/V1*** The Razors Edge- flake to the right of Train (2bolt anchor)\n.8 right of Razors Edge, bad landing",
-      "imageUrl": null,
+      "imageUrl": "https://mymaps.usercontent.google.com/hostedimage/m/*/3ABkJAZiiGSECiTPGZg1nlXWZO81yqJ4Q3EfAmYG8mwyWvCpn93fTR7jHVqaYbc__maV_rcHrOjFkPuVEktbeoGF8IWYTfAsOo8YnWQ7KM9JprkhATz9ET3TykXnsvxtKKROjATFjMQJ6Qd2bYuGGsTCMYA9WA1ti11YUGnvjQ3TGvKe71MDiGlbVqEHOvY5DqC3_8BoUkuHeUaL_jQybblxao48Ft5ZCGhok7V2Kh455_UxSPRp-npSA90jjwG8?fife=s16383",
       "mpUrl": "https://www.mountainproject.com/route/105792327/razors-edge"
     },
     {
@@ -12518,15 +12524,15 @@
     },
     {
       "id": "kml-the-yoav-cracks-slab-5-4-399",
-      "name": "slab 5.4",
+      "name": "Slab (5.4)",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
       "types": [
         "Boulder"
       ],
-      "grade": "Unrated",
-      "gradeSort": 50.0,
+      "grade": "5.4",
+      "gradeSort": 204.0,
       "stars": 1.0,
       "pitches": 1,
       "lengthFt": null,
@@ -12586,17 +12592,18 @@
       "areaName": "Central Oaks Area",
       "subArea": "Central Oaks Area",
       "types": [
-        "Boulder"
+        "Boulder",
+        "Trad"
       ],
       "grade": "V0",
       "gradeSort": 100.0,
-      "stars": 1.0,
+      "stars": 2.0,
       "pitches": 1,
       "lengthFt": null,
       "lat": 33.008252,
       "lng": -116.966141,
       "hasExactGps": true,
-      "description": "***\nLocation:\nStanding and facing Beginners Luck look left and you\u2019ll see the boulder.\nDescription:\nStand start in the middle of the boulder, start holding tooth looking feature and climb straight up.",
+      "description": "Location:\nFrom All I Can follow trail up hill up and around to the back side of the same boulder (Beginners Luck is the same crack as All I Can but just on the other side of the boulder)\nDescription:\nHand crack",
       "imageUrl": null,
       "mpUrl": "https://www.mountainproject.com/route/107470722/beginners-luck"
     },
@@ -13220,7 +13227,7 @@
     },
     {
       "id": "kml-adams-boulder-jumpstart-to-left-slanting-rail-416",
-      "name": "jumpstart to left slanting rail",
+      "name": "Jumpstart to Left Slanting Rail",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Adams Boulder",
@@ -13241,7 +13248,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-left-slanting-rail-406",
-      "name": "left slanting rail",
+      "name": "Left Slanting Rail",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -13262,7 +13269,7 @@
     },
     {
       "id": "kml-the-goblin-boulders-overhanging-buckets-to-sloper-topout-368",
-      "name": "overhanging buckets to sloper topout",
+      "name": "Overhanging Buckets to Sloper Topout",
       "areaId": "the-goblin-boulders",
       "areaName": "The Goblin Boulders",
       "subArea": "The Goblin Boulders",
@@ -13556,7 +13563,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-dike-400",
-      "name": "dike",
+      "name": "Dike",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -13599,7 +13606,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-dihedral-388",
-      "name": "dihedral",
+      "name": "Dihedral",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -13839,7 +13846,7 @@
     },
     {
       "id": "kml-sub-the-yoav-cracks-center-flake-straight-up-fa-437-0",
-      "name": "center flake straight up FA",
+      "name": "Center Flake Straight Up FA",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "Unknown Boulder 15",
@@ -14180,7 +14187,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-center-fa-467-0",
-      "name": "center FA",
+      "name": "Center FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Unknown boulder 42",
@@ -14201,7 +14208,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-huge-offwidth-chimney-dihedral-411",
-      "name": "huge offwidth/chimney dihedral",
+      "name": "Huge Offwidth/Chimney Dihedral",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -14222,7 +14229,7 @@
     },
     {
       "id": "mp-seminar-wall-area-unknown-197",
-      "name": "unknown",
+      "name": "Unknown",
       "areaId": "grand-central-station",
       "areaName": "Grand Central Station",
       "subArea": "Grand Central Station",
@@ -14544,7 +14551,7 @@
     },
     {
       "id": "kml-sub-the-summit-area-horizontal-hand-and-finger-traverse-l-499-1",
-      "name": "horizontal hand and finger traverse L",
+      "name": "Horizontal Hand and Finger Traverse L",
       "areaId": "the-summit-area",
       "areaName": "The Summit Area",
       "subArea": "Tom Thumb Boulder",
@@ -14565,7 +14572,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-right-fa-467-1",
-      "name": "right FA",
+      "name": "Right FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Unknown boulder 42",
@@ -14733,7 +14740,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-offwidth-roof-402",
-      "name": "offwidth roof",
+      "name": "Offwidth Roof",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -15862,7 +15869,7 @@
     },
     {
       "id": "kml-the-northern-territories-blocky-crack-174",
-      "name": "blocky crack",
+      "name": "Blocky Crack",
       "areaId": "the-northern-territories",
       "areaName": "The Northern Territories",
       "subArea": "The Northern Territories",
@@ -15883,7 +15890,7 @@
     },
     {
       "id": "kml-the-lighthouse-area-detached-flake-136",
-      "name": "detached flake",
+      "name": "Detached Flake",
       "areaId": "the-lighthouse-area",
       "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
@@ -15904,7 +15911,7 @@
     },
     {
       "id": "kml-the-northern-territories-easy-squeeze-226",
-      "name": "easy squeeze",
+      "name": "Easy Squeeze",
       "areaId": "the-northern-territories",
       "areaName": "The Northern Territories",
       "subArea": "The Northern Territories",
@@ -15988,7 +15995,7 @@
     },
     {
       "id": "kml-rexrodes-overhung-ow-87",
-      "name": "overhung OW",
+      "name": "Overhung OW",
       "areaId": "mount-woodson-south",
       "areaName": "Mount Woodson South",
       "subArea": "Mount Woodson South",
@@ -16009,7 +16016,7 @@
     },
     {
       "id": "kml-the-northern-territories-short-offwidth-173",
-      "name": "short Offwidth",
+      "name": "Short Offwidth",
       "areaId": "the-northern-territories",
       "areaName": "The Northern Territories",
       "subArea": "The Northern Territories",
@@ -16030,7 +16037,7 @@
     },
     {
       "id": "kml-out-of-sight-boulder-area-short-overhung-offwidth-boulder-140",
-      "name": "short, overhung offwidth boulder",
+      "name": "Short, Overhung Offwidth Boulder",
       "areaId": "out-of-sight-boulder-area",
       "areaName": "Out of Sight Boulder Area",
       "subArea": "Out of Sight Boulder Area",
@@ -16052,7 +16059,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-sign-w-2-posts-int-of-woodson-with-old-w-loop-tr-417",
-      "name": "sign w/2 posts, int of Woodson with OLD W./Loop tr",
+      "name": "Sign W/2 Posts, Int of Woodson with OLD W./Loop TR",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -16073,7 +16080,7 @@
     },
     {
       "id": "kml-mount-woodson-south-thin-hands-corner-88",
-      "name": "thin hands corner",
+      "name": "Thin Hands Corner",
       "areaId": "mount-woodson-south",
       "areaName": "Mount Woodson South",
       "subArea": "Mount Woodson South",
@@ -16413,7 +16420,7 @@
     },
     {
       "id": "kml-fry-koegel-trail-fingers-to-lieback-hands-473",
-      "name": "fingers to lieback/hands",
+      "name": "Fingers to Lieback/Hands",
       "areaId": "fry-koegel-trail",
       "areaName": "Fry Koegel Trail",
       "subArea": "Fry Koegel Trail",
@@ -16434,7 +16441,7 @@
     },
     {
       "id": "kml-south-west-slope-horizontal-hands-fists-461",
-      "name": "horizontal hands/fists",
+      "name": "Horizontal Hands/Fists",
       "areaId": "south-west-slope",
       "areaName": "South West Slope",
       "subArea": "South West Slope",
@@ -16609,7 +16616,7 @@
     },
     {
       "id": "kml-adams-boulder-fingers-lieback-410",
-      "name": "fingers/lieback",
+      "name": "Fingers/Lieback",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Adams Boulder",
@@ -16630,7 +16637,7 @@
     },
     {
       "id": "kml-adams-boulder-hands-fingers-409",
-      "name": "hands/fingers",
+      "name": "Hands/Fingers",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Adams Boulder",
@@ -16651,7 +16658,7 @@
     },
     {
       "id": "kml-sub-the-summit-area-jumpstart-to-edge-and-mantel-fa-492-0",
-      "name": "jumpstart to edge and mantel FA",
+      "name": "Jumpstart to Edge and Mantel FA",
       "areaId": "the-summit-area",
       "areaName": "The Summit Area",
       "subArea": "9th circuit boulder 1",
@@ -16672,7 +16679,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-standing-left-fa-464-0",
-      "name": "standing left FA",
+      "name": "Standing Left FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Krabby Patty Boulder",
@@ -16693,7 +16700,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-standing-right-fa-464-1",
-      "name": "standing right FA",
+      "name": "Standing Right FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Krabby Patty Boulder",
@@ -16908,7 +16915,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-fingers-fa-460-1",
-      "name": "fingers FA",
+      "name": "Fingers FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Unknown Boulder 36",
@@ -16929,7 +16936,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-hands-5-4-flake-fists-383",
-      "name": "hands 5.4, flake/fists",
+      "name": "Hands 5.4, Flake/Fists",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -16950,7 +16957,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-left-fist-crack-fa-460-0",
-      "name": "left fist crack FA",
+      "name": "Left Fist Crack FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Unknown Boulder 36",
@@ -16971,7 +16978,7 @@
     },
     {
       "id": "kml-the-lighthouse-area-short-crack-stem-452",
-      "name": "short crack/stem",
+      "name": "Short Crack/Stem",
       "areaId": "the-lighthouse-area",
       "areaName": "The Lighthouse Area",
       "subArea": "The Lighthouse Area",
@@ -16992,7 +16999,7 @@
     },
     {
       "id": "kml-sub-the-summit-area-standing-start-l-477-0",
-      "name": "standing start L",
+      "name": "Standing Start L",
       "areaId": "the-summit-area",
       "areaName": "The Summit Area",
       "subArea": "Small boulder south of right summit boulder",
@@ -17099,7 +17106,7 @@
     },
     {
       "id": "kml-adams-boulder-fists-location-approximate-421",
-      "name": "fists (?) location approximate",
+      "name": "Fists (?) Location Approximate",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Adams Boulder",
@@ -17120,7 +17127,7 @@
     },
     {
       "id": "kml-sub-south-west-slope-offwidth-on-w-side-fa-523-0",
-      "name": "offwidth on W side FA",
+      "name": "Offwidth on W Side FA",
       "areaId": "south-west-slope",
       "areaName": "South West Slope",
       "subArea": "Unknown Boulder 125,126",
@@ -17296,7 +17303,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-arete-in-corridor-opposite-ow-fa-454-0",
-      "name": "arete in corridor opposite ow FA",
+      "name": "Arete in Corridor Opposite OW FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "offwidth roof 5.10*",
@@ -17317,7 +17324,7 @@
     },
     {
       "id": "kml-triple-crack-boulder-area-face-on-s-side-476",
-      "name": "face on S side",
+      "name": "Face on S Side",
       "areaId": "triple-crack-boulder-area",
       "areaName": "Triple Crack Boulder Area",
       "subArea": "Triple Crack Boulder Area",
@@ -17338,7 +17345,7 @@
     },
     {
       "id": "kml-out-of-sight-boulder-area-offwidth-to-lieback-ish-249",
-      "name": "offwidth to lieback, ish",
+      "name": "Offwidth to Lieback, Ish",
       "areaId": "out-of-sight-boulder-area",
       "areaName": "Out of Sight Boulder Area",
       "subArea": "Out of Sight Boulder Area",
@@ -17549,7 +17556,7 @@
     },
     {
       "id": "kml-sub-the-yoav-cracks-offwidth-fa-449-0",
-      "name": "offwidth FA",
+      "name": "Offwidth FA",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "Unknown Boulder 27",
@@ -17936,7 +17943,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-hands-396",
-      "name": "hands",
+      "name": "Hands",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -17957,7 +17964,7 @@
     },
     {
       "id": "kml-sub-south-west-slope-offwidth-on-e-side-fa-523-1",
-      "name": "offwidth on E side FA",
+      "name": "Offwidth on E Side FA",
       "areaId": "south-west-slope",
       "areaName": "South West Slope",
       "subArea": "Unknown Boulder 125,126",
@@ -17978,7 +17985,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-seam-short-384",
-      "name": "seam short",
+      "name": "Seam Short",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",
@@ -17999,7 +18006,7 @@
     },
     {
       "id": "kml-sub-adams-boulder-slab-on-w-side-fa-466-0",
-      "name": "slab on W side FA",
+      "name": "Slab on W Side FA",
       "areaId": "adams-boulder",
       "areaName": "Adams Boulder",
       "subArea": "Unknown Boulder 41",
@@ -18020,7 +18027,7 @@
     },
     {
       "id": "kml-chimney-rocks-area-wide-195",
-      "name": "wide",
+      "name": "Wide",
       "areaId": "chimney-rocks-area",
       "areaName": "Chimney Rocks Area",
       "subArea": "Chimney Rocks Area",
@@ -18306,7 +18313,7 @@
     },
     {
       "id": "kml-the-yoav-cracks-seam-to-face-386",
-      "name": "seam to face",
+      "name": "Seam to Face",
       "areaId": "the-yoav-cracks",
       "areaName": "The Yoav Cracks",
       "subArea": "The Yoav Cracks",

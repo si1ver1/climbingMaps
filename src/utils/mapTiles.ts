@@ -8,8 +8,6 @@ export const WOODSON_DEFAULT_VIEW = {
   bearing: -22,
 };
 
-export const AREA_TO_ROUTE_ZOOM_THRESHOLD = 15.5;
-
 export const ESRI_SATELLITE_TILES =
   'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
 

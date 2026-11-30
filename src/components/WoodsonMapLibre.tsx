@@ -52,6 +52,7 @@ interface WoodsonMapLibreProps {
   onSelectPoi?: (poi: PointOfInterest) => void;
   onZoomChange?: (zoom: number, showingRoutes: boolean) => void;
   onBearingChange?: (bearing: number) => void;
+  onMapInteract?: () => void;
 }
 
 const INTERACTIVE_LAYERS = [
@@ -80,6 +81,7 @@ export function WoodsonMapLibre({
   onSelectPoi,
   onZoomChange,
   onBearingChange,
+  onMapInteract,
 }: WoodsonMapLibreProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
@@ -97,6 +99,8 @@ export function WoodsonMapLibre({
   onZoomChangeRef.current = onZoomChange;
   const onBearingChangeRef = useRef(onBearingChange);
   onBearingChangeRef.current = onBearingChange;
+  const onMapInteractRef = useRef(onMapInteract);
+  onMapInteractRef.current = onMapInteract;
   const selectedAreaIdRef = useRef(selectedAreaId);
   selectedAreaIdRef.current = selectedAreaId;
   const poisRef = useRef(pointsOfInterest);
@@ -687,10 +691,16 @@ export function WoodsonMapLibre({
     // Single priority click handler — delegates camera movement cleanly to App cameraCommand
     map.on('click', (e) => {
       const layers = getPriorityLayers();
-      if (layers.length === 0) return;
+      if (layers.length === 0) {
+        onMapInteractRef.current?.();
+        return;
+      }
 
       const hits = map.queryRenderedFeatures(e.point, { layers });
-      if (hits.length === 0) return;
+      if (hits.length === 0) {
+        onMapInteractRef.current?.();
+        return;
+      }
 
       let topHit = hits[0];
       for (const layerId of layers) {
@@ -726,8 +736,15 @@ export function WoodsonMapLibre({
       onBearingChangeRef.current?.(map.getBearing());
     };
 
+    const handleDragStart = (e: maplibregl.MapMouseEvent | maplibregl.MapTouchEvent) => {
+      if (e.originalEvent) {
+        onMapInteractRef.current?.();
+      }
+    };
+
     map.on('zoomend', handleZoomEnd);
     map.on('rotate', handleRotate);
+    map.on('dragstart', handleDragStart);
 
     const ro = new ResizeObserver(() => {
       map.resize();

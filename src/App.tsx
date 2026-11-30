@@ -6,7 +6,9 @@ import {
   ChevronRight,
   ChevronUp,
   Compass,
+  Download,
   Footprints,
+  HardDriveDownload,
   Layers,
   LocateFixed,
   MapPin,
@@ -15,6 +17,9 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   RotateCcw,
+  Search,
+  Share2,
+  Upload,
   X,
 } from 'lucide-react';
 import { FilterBar } from './components/FilterBar';
@@ -27,7 +32,7 @@ import {
 import {
   ROCK_MODELS,
   getRockModelById,
-  getRockModelForArea,
+  getRockModelsForArea,
   getRockModelForRoute,
   HAS_3D_MODEL_AREA_IDS,
   HAS_3D_MODEL_ROUTE_IDS,
@@ -36,14 +41,29 @@ import {
 const RockViewerModal = lazy(() => import('./components/RockViewerModal'));
 import { useClimbingState } from './hooks/useClimbingState';
 import type { PointOfInterest, RouteSortOption } from './types/climbing';
-import { ALL_CLIMB_TYPES, CLIMB_TYPE_META, formatStars, getPrimaryType } from './utils/grades';
+import {
+  ALL_CLIMB_TYPES,
+  CLIMB_TYPE_META,
+  formatDistance,
+  formatStars,
+  getPrimaryType,
+} from './utils/grades';
 import type { BasemapMode } from './utils/mapTiles';
+import { getCachedTileCount, precacheWoodsonTiles } from './utils/offlineTiles';
 
 type SheetDetent = 'peek' | 'half' | 'full';
 
 export function App() {
+  // Live GPS state (declared before useClimbingState so distance & Nearest sort update reactively)
+  const [gpsTracking, setGpsTracking] = useState(false);
+  const [userLocation, setUserLocation] = useState<UserGpsLocation | null>(null);
+  const [gpsStatusMsg, setGpsStatusMsg] = useState<string | null>(null);
+  const watchIdRef = useRef<number | null>(null);
+  const centeredFirstGpsRef = useRef(false);
+
   const {
     dataset,
+    isLoadingDataset,
     filters,
     sortBy,
     setSortBy,
@@ -57,6 +77,8 @@ export function App() {
     filteredRoutes,
     areaRoutes,
     matchingRoutesForSearch,
+    areaDistances,
+    routeDistances,
     selectedAreaId,
     selectedRouteId,
     selectedArea,
@@ -69,13 +91,23 @@ export function App() {
     toggleFavorite,
     toggleTick,
     setRouteNote,
-  } = useClimbingState();
+    exportLogbookJson,
+    importLogbookJson,
+  } = useClimbingState(userLocation);
 
   const [basemapMode, setBasemapMode] = useState<BasemapMode>('satellite');
   const [showTrailsAndParking, setShowTrailsAndParking] = useState(true);
   const [autoOrbit, setAutoOrbit] = useState(false);
   const [desktopDrawerOpen, setDesktopDrawerOpen] = useState(true);
   const [mobileDetent, setMobileDetent] = useState<SheetDetent>('peek');
+  const [mobileTopExpanded, setMobileTopExpanded] = useState(false);
+
+  const activeFilterCount =
+    (filters.search.trim() ? 1 : 0) +
+    filters.selectedTypes.length +
+    (filters.gradeBracket !== 'all' ? 1 : 0) +
+    (filters.minStars > 0 ? 1 : 0) +
+    (filters.onlySaved ? 1 : 0);
   const [zoomInfo, setZoomInfo] = useState({ zoom: 14.3, showingRoutes: false });
   const [cameraCmd, setCameraCmd] = useState<MapCameraCommand | null>(null);
   const [selectedPoi, setSelectedPoi] = useState<PointOfInterest | null>(null);
@@ -84,14 +116,21 @@ export function App() {
     initialRouteId?: string;
   } | null>(null);
   const [show3dMenu, setShow3dMenu] = useState(false);
+  const menu3dRef = useRef<HTMLDivElement | null>(null);
+  const logbookImportRef = useRef<HTMLInputElement | null>(null);
   const compassIconRef = useRef<SVGSVGElement | null>(null);
 
-  // Live GPS state
-  const [gpsTracking, setGpsTracking] = useState(false);
-  const [userLocation, setUserLocation] = useState<UserGpsLocation | null>(null);
-  const [gpsStatusMsg, setGpsStatusMsg] = useState<string | null>(null);
-  const watchIdRef = useRef<number | null>(null);
-  const centeredFirstGpsRef = useRef(false);
+  // Offline map tile cache state
+  const [cachedTileCount, setCachedTileCount] = useState<number>(0);
+  const [tileDownloadState, setTileDownloadState] = useState<{
+    active: boolean;
+    done: number;
+    total: number;
+  }>({ active: false, done: 0, total: 0 });
+  const tileAbortRef = useRef<AbortController | null>(null);
+
+  // Deep link refs
+  const initialUrlAppliedRef = useRef(false);
 
   // Touch drag tracking for mobile bottom sheet header
   const touchStartYRef = useRef<number | null>(null);
@@ -101,12 +140,33 @@ export function App() {
   };
 
   useEffect(() => {
+    getCachedTileCount().then(setCachedTileCount).catch(() => {});
     return () => {
       if (watchIdRef.current !== null && 'geolocation' in navigator) {
         navigator.geolocation.clearWatch(watchIdRef.current);
       }
+      tileAbortRef.current?.abort();
     };
   }, []);
+
+  // Dismiss 3D Rocks menu on click-outside or Escape
+  useEffect(() => {
+    if (!show3dMenu) return;
+    const onPointerDown = (e: PointerEvent) => {
+      if (menu3dRef.current && !menu3dRef.current.contains(e.target as Node)) {
+        setShow3dMenu(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShow3dMenu(false);
+    };
+    window.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [show3dMenu]);
 
   const showToast = (msg: string) => {
     setGpsStatusMsg(msg);
@@ -212,7 +272,7 @@ export function App() {
 
       const isMobile = window.innerWidth < 768;
       const padding = isMobile
-        ? { top: 152, bottom: Math.round(window.innerHeight * 0.5), left: 32, right: 56 }
+        ? { top: 76, bottom: Math.round(window.innerHeight * 0.42), left: 28, right: 56 }
         : { top: 72, bottom: 72, left: desktopDrawerOpen ? 420 : 72, right: 80 };
 
       issueCamera({
@@ -226,6 +286,7 @@ export function App() {
         padding,
       });
     }
+    setMobileTopExpanded(false);
     if (mobileDetent === 'peek') setMobileDetent('half');
   };
 
@@ -243,6 +304,7 @@ export function App() {
         zoom: 17.6,
       });
     }
+    setMobileTopExpanded(false);
     setMobileDetent('half');
   };
 
@@ -251,6 +313,7 @@ export function App() {
     selectArea(null);
     setSelectedPoi(poi);
     issueCamera({ type: 'point', lat: poi.lat, lng: poi.lng, zoom: 16.5, pitch: 56 });
+    setMobileTopExpanded(false);
     setMobileDetent('half');
   };
 
@@ -259,6 +322,120 @@ export function App() {
     selectArea(null);
     setAutoOrbit(false);
     issueCamera({ type: 'overview' });
+  };
+
+  // Restore initial selection from URL query parameters (?area=...&route=...&rock=...)
+  useEffect(() => {
+    if (isLoadingDataset || initialUrlAppliedRef.current || dataset.areas.length === 0) {
+      return;
+    }
+    initialUrlAppliedRef.current = true;
+    const params = new URLSearchParams(window.location.search);
+    const routeParam = params.get('route');
+    const areaParam = params.get('area');
+    const rockParam = params.get('rock');
+
+    if (routeParam && dataset.routes.some((r) => r.id === routeParam)) {
+      const r = dataset.routes.find((rt) => rt.id === routeParam)!;
+      selectRoute(routeParam);
+      issueCamera({ type: 'route', lat: r.lat, lng: r.lng, zoom: 17.6 });
+    } else if (areaParam && dataset.areas.some((a) => a.id === areaParam)) {
+      handleSelectArea(areaParam);
+    }
+
+    if (rockParam && getRockModelById(rockParam)) {
+      setActive3dModel({
+        modelId: rockParam,
+        initialRouteId: routeParam ?? undefined,
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isLoadingDataset, dataset.areas.length]);
+
+  // Sync current selection to shareable URL params without cluttering history
+  useEffect(() => {
+    if (!initialUrlAppliedRef.current) return;
+    const url = new URL(window.location.href);
+    if (selectedAreaId) url.searchParams.set('area', selectedAreaId);
+    else url.searchParams.delete('area');
+
+    if (selectedRouteId) url.searchParams.set('route', selectedRouteId);
+    else url.searchParams.delete('route');
+
+    if (active3dModel?.modelId) url.searchParams.set('rock', active3dModel.modelId);
+    else url.searchParams.delete('rock');
+
+    const next = `${url.pathname}${url.search}${url.hash}`;
+    const cur = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (next !== cur) {
+      window.history.replaceState(null, '', next);
+    }
+  }, [selectedAreaId, selectedRouteId, active3dModel]);
+
+  useEffect(() => {
+    const onPopState = () => {
+      const params = new URLSearchParams(window.location.search);
+      const routeParam = params.get('route');
+      const areaParam = params.get('area');
+      const rockParam = params.get('rock');
+
+      if (routeParam) selectRoute(routeParam);
+      else if (areaParam) selectArea(areaParam);
+      else selectArea(null);
+
+      setActive3dModel(
+        rockParam && getRockModelById(rockParam)
+          ? { modelId: rockParam, initialRouteId: routeParam ?? undefined }
+          : null
+      );
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [selectArea, selectRoute]);
+
+  const handleShareLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast('Shareable link copied to clipboard.');
+    } catch {
+      showToast('Copy URL from your browser address bar.');
+    }
+  };
+
+  const handleExportLogbook = () => {
+    const json = exportLogbookJson();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `woodson-logbook-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('Logbook backup downloaded.');
+  };
+
+  const handleToggleOfflineDownload = async () => {
+    if (tileDownloadState.active) {
+      tileAbortRef.current?.abort();
+      setTileDownloadState({ active: false, done: 0, total: 0 });
+      showToast('Offline map download paused.');
+      return;
+    }
+    const ac = new AbortController();
+    tileAbortRef.current = ac;
+    setTileDownloadState({ active: true, done: 0, total: 1 });
+    try {
+      const { cached } = await precacheWoodsonTiles(
+        (done, total) => setTileDownloadState({ active: true, done, total }),
+        ac.signal
+      );
+      setCachedTileCount(cached);
+      if (!ac.signal.aborted) {
+        showToast(`Offline terrain ready (${cached} tiles cached).`);
+      }
+    } finally {
+      setTileDownloadState({ active: false, done: 0, total: 0 });
+    }
   };
 
   const handleHandleTouchStart = (e: React.TouchEvent) => {
@@ -286,7 +463,11 @@ export function App() {
   const drawerContent = (
     <div className="flex h-full flex-col overflow-hidden">
       {/* Drawer Header */}
-      <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
+      <div
+        className={`${
+          !selectedRoute && !selectedPoi && !selectedArea ? 'hidden md:flex' : 'flex'
+        } items-center justify-between border-b border-white/10 px-4 py-2.5 md:py-3`}
+      >
         <div className="min-w-0 flex-1 pr-2">
           {selectedRoute ? (
             <span className="text-[11px] font-semibold uppercase tracking-wider text-amber-400">
@@ -323,16 +504,28 @@ export function App() {
           )}
         </div>
 
-        {(selectedArea || selectedPoi) && !selectedRoute && (
-          <button
-            type="button"
-            onClick={handleOverview}
-            className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
-            title="Clear selection"
-          >
-            <X className="h-4 w-4" />
-          </button>
-        )}
+        <div className="flex shrink-0 items-center gap-1">
+          {(selectedArea || selectedRoute) && (
+            <button
+              type="button"
+              onClick={handleShareLink}
+              className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-cyan-300"
+              title="Copy shareable link"
+            >
+              <Share2 className="h-3.5 w-3.5" />
+            </button>
+          )}
+          {(selectedArea || selectedPoi) && !selectedRoute && (
+            <button
+              type="button"
+              onClick={handleOverview}
+              className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
+              title="Clear selection"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Scrollable Body */}
@@ -346,6 +539,11 @@ export function App() {
             has3dModel={Boolean(
               getRockModelForRoute(selectedRoute.id, selectedRoute.areaId)
             )}
+            distanceLabel={
+              routeDistances.has(selectedRoute.id)
+                ? formatDistance(routeDistances.get(selectedRoute.id)!)
+                : null
+            }
             onOpen3dModel={() => {
               const m = getRockModelForRoute(
                 selectedRoute.id,
@@ -428,17 +626,46 @@ export function App() {
               </div>
 
               {(() => {
-                const areaModel = getRockModelForArea(selectedArea.id);
-                if (!areaModel) return null;
+                const areaModels = getRockModelsForArea(selectedArea.id);
+                if (areaModels.length === 0) return null;
+                if (areaModels.length === 1) {
+                  const areaModel = areaModels[0];
+                  return (
+                    <button
+                      type="button"
+                      onClick={() => setActive3dModel({ modelId: areaModel.id })}
+                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/50 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 px-3 py-2 text-xs font-bold text-cyan-200 shadow-lg transition hover:border-cyan-300 hover:from-cyan-500/30 hover:to-emerald-500/30"
+                    >
+                      <Box className="h-4 w-4 text-cyan-300" />
+                      Inspect 3D Rock Replica ({areaModel.routes.length} routes)
+                    </button>
+                  );
+                }
                 return (
-                  <button
-                    type="button"
-                    onClick={() => setActive3dModel({ modelId: areaModel.id })}
-                    className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/50 bg-gradient-to-r from-cyan-500/20 to-emerald-500/20 px-3 py-2 text-xs font-bold text-cyan-200 shadow-lg transition hover:border-cyan-300 hover:from-cyan-500/30 hover:to-emerald-500/30"
-                  >
-                    <Box className="h-4 w-4 text-cyan-300" />
-                    Inspect 3D Rock Replica ({areaModel.routes.length} routes)
-                  </button>
+                  <div className="mt-3 flex flex-col gap-1.5">
+                    <div className="text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                      3D Rock Sections ({areaModels.length})
+                    </div>
+                    <div className="flex flex-col gap-1.5">
+                      {areaModels.map((areaModel) => (
+                        <button
+                          key={areaModel.id}
+                          type="button"
+                          onClick={() => setActive3dModel({ modelId: areaModel.id })}
+                          className="inline-flex w-full items-center justify-between gap-2 rounded-xl border border-cyan-400/45 bg-gradient-to-r from-cyan-500/15 to-emerald-500/15 px-3 py-2 text-xs font-bold text-cyan-200 shadow transition hover:border-cyan-300 hover:from-cyan-500/25 hover:to-emerald-500/25"
+                        >
+                          <span className="inline-flex items-center gap-2 truncate">
+                            <Box className="h-4 w-4 shrink-0 text-cyan-300" />
+                            <span className="truncate">{areaModel.title}</span>
+                          </span>
+                          <span className="shrink-0 text-[10px] font-semibold text-slate-300">
+                            {areaModel.routes.length}{' '}
+                            {areaModel.routes.length === 1 ? 'route' : 'routes'}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 );
               })()}
             </div>
@@ -455,6 +682,7 @@ export function App() {
                   className="rounded-md border border-white/10 bg-slate-900 px-1.5 py-0.5 text-[11px] text-slate-200 focus:outline-none"
                 >
                   <option value="stars">Top Rated</option>
+                  {userLocation && <option value="nearest">Nearest (GPS)</option>}
                   <option value="grade-asc">Easiest First</option>
                   <option value="grade-desc">Hardest First</option>
                   <option value="name">A – Z</option>
@@ -489,6 +717,11 @@ export function App() {
                         )}
                         {ticks.has(route.id) && (
                           <span className="text-emerald-400">✓ Sent</span>
+                        )}
+                        {routeDistances.has(route.id) && (
+                          <span className="text-sky-300">
+                            • {formatDistance(routeDistances.get(route.id)!)}
+                          </span>
                         )}
                       </div>
                     </div>
@@ -574,6 +807,14 @@ export function App() {
                     </div>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-slate-400">
                       <span className="font-medium text-slate-300">{area.gradeRange}</span>
+                      {areaDistances.has(area.id) && (
+                        <>
+                          <span>•</span>
+                          <span className="font-medium text-sky-300">
+                            {formatDistance(areaDistances.get(area.id)!)}
+                          </span>
+                        </>
+                      )}
                       <span>•</span>
                       <div className="flex flex-wrap items-center gap-1">
                         {ALL_CLIMB_TYPES.filter((t) => area.typesSummary[t] > 0).map((t) => (
@@ -603,14 +844,76 @@ export function App() {
           </div>
         )}
       </div>
+
+      {/* Compact Drawer Utility Footer: Logbook Backup + Offline Map Cache */}
+      <div
+        className={`${
+          mobileDetent === 'full' ? 'flex' : 'hidden'
+        } md:flex items-center justify-between gap-2 border-t border-white/10 bg-slate-950/75 px-3 py-2 text-[11px]`}
+      >
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleExportLogbook}
+            title="Export favorites, ticks, & notes to JSON"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 font-medium text-slate-300 hover:border-white/25 hover:text-white"
+          >
+            <Download className="h-3 w-3" />
+            Backup
+          </button>
+          <button
+            type="button"
+            onClick={() => logbookImportRef.current?.click()}
+            title="Restore logbook backup JSON"
+            className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2 py-1 font-medium text-slate-300 hover:border-white/25 hover:text-white"
+          >
+            <Upload className="h-3 w-3" />
+            Restore
+          </button>
+          <input
+            ref={logbookImportRef}
+            type="file"
+            accept=".json"
+            className="hidden"
+            onChange={async (e) => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (!file) return;
+              const text = await file.text();
+              const res = importLogbookJson(text);
+              showToast(res.message);
+            }}
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={handleToggleOfflineDownload}
+          title="Download Mt. Woodson 3D satellite & terrain tiles for offline crag use"
+          className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1 font-medium transition ${
+            tileDownloadState.active
+              ? 'border-amber-400/60 bg-amber-500/20 text-amber-200'
+              : cachedTileCount > 0
+              ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25'
+              : 'border-white/10 bg-white/5 text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200'
+          }`}
+        >
+          <HardDriveDownload className="h-3 w-3" />
+          {tileDownloadState.active
+            ? `${tileDownloadState.done}/${tileDownloadState.total}`
+            : cachedTileCount > 0
+            ? `Offline (${cachedTileCount})`
+            : 'Offline Map'}
+        </button>
+      </div>
     </div>
   );
 
   const mobileSheetHeight =
     mobileDetent === 'peek'
-      ? 'h-[126px]'
+      ? 'h-auto'
       : mobileDetent === 'half'
-      ? 'h-[54dvh]'
+      ? 'h-[42dvh]'
       : 'h-[82dvh]';
 
   return (
@@ -631,6 +934,13 @@ export function App() {
         onSelectArea={handleSelectArea}
         onSelectRoute={handleSelectRoute}
         onSelectPoi={handleSelectPoi}
+        onMapInteract={() => {
+          if (window.innerWidth < 768) {
+            setMobileTopExpanded(false);
+            setShow3dMenu(false);
+            setMobileDetent((d) => (d === 'peek' ? d : 'peek'));
+          }
+        }}
         onZoomChange={(zoom, showingRoutes) => setZoomInfo({ zoom, showingRoutes })}
         onBearingChange={(b) => {
           if (compassIconRef.current) {
@@ -645,9 +955,9 @@ export function App() {
           show3dMenu ? 'z-40' : 'z-30'
         }`}
       >
-        <div className="pointer-events-auto w-full max-w-[460px] rounded-2xl border border-white/15 bg-slate-950/84 p-2.5 shadow-2xl backdrop-blur-xl">
+        <div className="pointer-events-auto w-full max-w-[460px] rounded-2xl border border-white/15 bg-slate-950/84 p-2 shadow-2xl backdrop-blur-xl md:p-2.5">
           {/* Compact Brand Bar */}
-          <div className="relative mb-2 flex items-center justify-between gap-2 px-0.5">
+          <div className="relative flex items-center justify-between gap-2 px-0.5">
             <div className="flex min-w-0 items-center gap-2">
               <Mountain className="h-4 w-4 shrink-0 text-amber-400" />
               <span className="truncate text-xs font-extrabold tracking-tight text-white">
@@ -657,14 +967,37 @@ export function App() {
                 {dataset.meta.areaCount} areas • {dataset.meta.routeCount} climbs
               </span>
             </div>
-            <div className="flex shrink-0 items-center gap-1.5">
+            <div ref={menu3dRef} className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileTopExpanded((v) => !v);
+                  setShow3dMenu(false);
+                }}
+                aria-expanded={mobileTopExpanded}
+                className={`md:hidden inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold transition ${
+                  mobileTopExpanded || activeFilterCount > 0
+                    ? 'border-amber-400/50 bg-amber-500/20 text-amber-200'
+                    : 'border-white/15 bg-white/5 text-slate-200 hover:bg-white/10'
+                }`}
+              >
+                {mobileTopExpanded ? (
+                  <ChevronUp className="h-3 w-3" />
+                ) : (
+                  <Search className="h-3 w-3" />
+                )}
+                <span>{activeFilterCount > 0 ? `Filters (${activeFilterCount})` : 'Search'}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => setShow3dMenu((v) => !v)}
                 className="inline-flex items-center gap-1 rounded-full border border-cyan-400/45 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold text-cyan-200 hover:bg-cyan-500/25"
               >
                 <Box className="h-3 w-3 text-cyan-300" />
-                3D Rocks ({ROCK_MODELS.length})
+                <span>
+                  <span className="hidden sm:inline">3D Rocks</span>
+                  <span className="sm:hidden">3D</span> ({ROCK_MODELS.length})
+                </span>
               </button>
               {(selectedArea || selectedPoi) && (
                 <button
@@ -675,89 +1008,99 @@ export function App() {
                   Overview
                 </button>
               )}
-            </div>
 
-            {show3dMenu && (
-              <div className="absolute right-0 top-8 z-40 w-64 rounded-2xl border border-cyan-400/35 bg-slate-950/95 p-2 shadow-2xl backdrop-blur-xl">
-                <div className="mb-1.5 flex items-center justify-between px-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
-                  <span>Sample 3D Rock Replicas</span>
-                  <button
-                    type="button"
-                    onClick={() => setShow3dMenu(false)}
-                    className="rounded p-0.5 text-slate-400 hover:text-white"
-                  >
-                    <X className="h-3 w-3" />
-                  </button>
-                </div>
-                <div className="flex flex-col gap-1">
-                  {ROCK_MODELS.map((m) => (
+              {show3dMenu && (
+                <div className="absolute right-0 top-8 z-40 w-64 rounded-2xl border border-cyan-400/35 bg-slate-950/95 p-2 shadow-2xl backdrop-blur-xl">
+                  <div className="mb-1.5 flex items-center justify-between px-1.5 text-[10px] font-bold uppercase tracking-wider text-cyan-300">
+                    <span>Sample 3D Rock Replicas</span>
                     <button
-                      key={m.id}
                       type="button"
-                      onClick={() => {
-                        setShow3dMenu(false);
-                        handleSelectArea(m.areaId);
-                        setActive3dModel({ modelId: m.id });
-                      }}
-                      className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/75 px-2.5 py-2 text-left transition hover:border-cyan-400/50 hover:bg-cyan-500/10"
+                      onClick={() => setShow3dMenu(false)}
+                      className="rounded p-0.5 text-slate-400 hover:text-white"
                     >
-                      <div className="min-w-0">
-                        <div className="truncate text-xs font-bold text-white">
-                          {m.title}
-                        </div>
-                        <div className="truncate text-[10px] text-slate-400">
-                          {m.areaName} • {m.routes.length} routes
-                        </div>
-                      </div>
-                      <Box className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+                      <X className="h-3 w-3" />
                     </button>
-                  ))}
+                  </div>
+                  <div className="flex flex-col gap-1">
+                    {ROCK_MODELS.map((m) => (
+                      <button
+                        key={m.id}
+                        type="button"
+                        onClick={() => {
+                          setShow3dMenu(false);
+                          handleSelectArea(m.areaId);
+                          setActive3dModel({ modelId: m.id });
+                        }}
+                        className="flex items-center justify-between rounded-xl border border-white/10 bg-slate-900/75 px-2.5 py-2 text-left transition hover:border-cyan-400/50 hover:bg-cyan-500/10"
+                      >
+                        <div className="min-w-0">
+                          <div className="truncate text-xs font-bold text-white">
+                            {m.title}
+                          </div>
+                          <div className="truncate text-[10px] text-slate-400">
+                            {m.areaName} • {m.routes.length} routes
+                          </div>
+                        </div>
+                        <Box className="h-3.5 w-3.5 shrink-0 text-cyan-300" />
+                      </button>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
+            </div>
           </div>
 
-          <FilterBar
-            filters={filters}
-            onSearchChange={setSearch}
-            onToggleType={toggleTypeFilter}
-            onGradeBracketChange={setGradeBracket}
-            onMinStarsChange={setMinStars}
-            onToggleOnlySaved={() => setOnlySaved(!filters.onlySaved)}
-            onReset={resetFilters}
-          />
+          <div className={`${mobileTopExpanded ? 'mt-2 block' : 'hidden'} md:mt-2 md:block`}>
+            <FilterBar
+              filters={filters}
+              onSearchChange={setSearch}
+              onToggleType={toggleTypeFilter}
+              onGradeBracketChange={setGradeBracket}
+              onMinStarsChange={setMinStars}
+              onToggleOnlySaved={() => setOnlySaved(!filters.onlySaved)}
+              onReset={resetFilters}
+            />
 
-          <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] text-slate-400">
-            <span>
-              View:{' '}
-              <strong className="text-amber-300">
-                {zoomInfo.showingRoutes ? 'Individual Routes' : 'Area Overview'}
-              </strong>{' '}
-              (z{zoomInfo.zoom.toFixed(1)})
-            </span>
-            <span>
-              {zoomInfo.showingRoutes
-                ? 'Tap any route pin for beta'
-                : 'Select an area to view its route pins'}
-            </span>
+            <div className="mt-1.5 flex items-center justify-between px-1 text-[10px] text-slate-400">
+              <span>
+                View:{' '}
+                <strong className="text-amber-300">
+                  {zoomInfo.showingRoutes ? 'Individual Routes' : 'Area Overview'}
+                </strong>{' '}
+                (z{zoomInfo.zoom.toFixed(1)})
+              </span>
+              <span>
+                {zoomInfo.showingRoutes
+                  ? 'Tap any route pin for beta'
+                  : 'Select an area to view its route pins'}
+              </span>
+            </div>
           </div>
         </div>
       </div>
 
       {/* GPS Status Toast */}
       {gpsStatusMsg && (
-        <div className="pointer-events-none fixed left-1/2 top-36 z-40 -translate-x-1/2 rounded-full border border-sky-400/40 bg-slate-950/90 px-4 py-1.5 text-xs font-medium text-sky-200 shadow-2xl backdrop-blur-xl md:top-6">
+        <div
+          className={`pointer-events-none fixed left-1/2 z-40 -translate-x-1/2 rounded-full border border-sky-400/40 bg-slate-950/90 px-4 py-1.5 text-xs font-medium text-sky-200 shadow-2xl backdrop-blur-xl md:top-6 ${
+            mobileTopExpanded ? 'top-52' : 'top-16'
+          }`}
+        >
           {gpsStatusMsg}
         </div>
       )}
 
       {/* Right Floating 3D Control Stack */}
-      <div className="pointer-events-auto absolute right-3 top-[204px] z-20 flex flex-col gap-2 md:top-4">
+      <div
+        className={`pointer-events-auto absolute right-3 z-20 flex flex-col gap-1.5 transition-[top] duration-200 md:top-4 md:gap-2 ${
+          mobileTopExpanded ? 'top-[212px]' : 'top-[64px]'
+        }`}
+      >
         <button
           type="button"
           onClick={handleOverview}
           title="Reset to Mountain Overview"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300 md:h-10 md:w-10"
         >
           <RotateCcw className="h-4 w-4" />
         </button>
@@ -765,7 +1108,7 @@ export function App() {
           type="button"
           onClick={toggleGpsTracking}
           title={gpsTracking ? 'Stop GPS Location' : 'Locate Me (Live GPS)'}
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-lg backdrop-blur-xl transition ${
+          className={`flex h-9 w-9 items-center justify-center rounded-xl border shadow-lg backdrop-blur-xl transition md:h-10 md:w-10 ${
             gpsTracking
               ? 'border-sky-400 bg-sky-500/25 text-sky-300'
               : 'border-white/15 bg-slate-950/82 text-slate-200 hover:border-sky-400/50 hover:text-sky-300'
@@ -777,7 +1120,7 @@ export function App() {
           type="button"
           onClick={() => issueCamera({ type: 'toggleTilt' })}
           title="Toggle 3D Tilt / 2D Top-Down"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300 md:h-10 md:w-10"
         >
           <Mountain className="h-4 w-4" />
         </button>
@@ -785,7 +1128,7 @@ export function App() {
           type="button"
           onClick={() => issueCamera({ type: 'resetNorth' })}
           title="Reset North Bearing"
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300"
+          className="flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300 md:h-10 md:w-10"
         >
           <Compass
             ref={compassIconRef}
@@ -801,7 +1144,7 @@ export function App() {
             )
           }
           title={`Basemap: ${basemapMode}`}
-          className="flex h-10 w-10 flex-col items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300"
+          className="flex h-9 w-9 flex-col items-center justify-center rounded-xl border border-white/15 bg-slate-950/82 text-slate-200 shadow-lg backdrop-blur-xl hover:border-amber-400/50 hover:text-amber-300 md:h-10 md:w-10"
         >
           <Layers className="h-4 w-4" />
           <span className="text-[8px] font-bold uppercase">{basemapMode.slice(0, 3)}</span>
@@ -810,7 +1153,7 @@ export function App() {
           type="button"
           onClick={() => setShowTrailsAndParking((v) => !v)}
           title="Toggle Trails & Parking Pins"
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-lg backdrop-blur-xl transition ${
+          className={`flex h-9 w-9 items-center justify-center rounded-xl border shadow-lg backdrop-blur-xl transition md:h-10 md:w-10 ${
             showTrailsAndParking
               ? 'border-emerald-400/50 bg-emerald-500/20 text-emerald-300'
               : 'border-white/15 bg-slate-950/82 text-slate-400 hover:border-white/30'
@@ -822,7 +1165,7 @@ export function App() {
           type="button"
           onClick={() => setAutoOrbit((v) => !v)}
           title="Toggle 3D Auto-Orbit"
-          className={`flex h-10 w-10 items-center justify-center rounded-xl border shadow-lg backdrop-blur-xl transition ${
+          className={`flex h-9 w-9 items-center justify-center rounded-xl border shadow-lg backdrop-blur-xl transition md:h-10 md:w-10 ${
             autoOrbit
               ? 'border-amber-400 bg-amber-500/25 text-amber-300'
               : 'border-white/15 bg-slate-950/82 text-slate-200 hover:border-amber-400/50'
@@ -860,18 +1203,29 @@ export function App() {
 
       {/* Mobile App-Style Touch-Draggable 3-Detent Bottom Sheet */}
       <div
-        className={`md:hidden absolute inset-x-0 bottom-0 z-30 flex flex-col rounded-t-3xl border-t border-white/15 bg-slate-950/92 shadow-[0_-12px_40px_rgba(0,0,0,0.75)] backdrop-blur-2xl transition-all duration-300 safe-pb ${mobileSheetHeight}`}
+        className={`md:hidden absolute z-30 flex flex-col bg-slate-950/92 backdrop-blur-2xl transition-all duration-300 ${
+          mobileDetent === 'peek'
+            ? 'inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] rounded-2xl border border-white/15 shadow-2xl'
+            : 'inset-x-0 bottom-0 rounded-t-3xl border-t border-white/15 shadow-[0_-12px_40px_rgba(0,0,0,0.75)] safe-pb'
+        } ${mobileSheetHeight}`}
       >
-        <button
-          type="button"
+        <div
+          role="button"
+          tabIndex={0}
           onClick={cycleMobileDetent}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              cycleMobileDetent();
+            }
+          }}
           onTouchStart={handleHandleTouchStart}
           onTouchEnd={handleHandleTouchEnd}
-          className="flex w-full flex-col items-center gap-1 pt-2 pb-1.5 touch-none"
+          className="flex w-full cursor-pointer flex-col items-center gap-1 pt-2 pb-2 touch-none"
         >
           <span className="h-1 w-10 rounded-full bg-slate-600" />
-          <div className="flex w-full items-center justify-between px-4 text-xs text-slate-300">
-            <span className="truncate pr-2 font-semibold">
+          <div className="flex w-full items-center justify-between gap-2 px-3.5 text-xs text-slate-300">
+            <span className="truncate font-semibold">
               {selectedRoute
                 ? `${selectedRoute.name} (${selectedRoute.grade})`
                 : selectedPoi
@@ -880,20 +1234,58 @@ export function App() {
                 ? `${selectedArea.name} • ${areaRoutes.length} routes`
                 : `${filteredAreas.length} Areas • ${filteredRoutes.length} Climbs`}
             </span>
-            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] text-amber-300">
-              {mobileDetent === 'full' ? (
+            <div className="flex shrink-0 items-center gap-1.5">
+              {mobileDetent === 'peek' && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMobileDetent('half');
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/25"
+                >
+                  Browse <ChevronUp className="h-3.5 w-3.5" />
+                </button>
+              )}
+              {mobileDetent === 'half' && (
                 <>
-                  Minimize <ChevronDown className="h-3.5 w-3.5" />
-                </>
-              ) : (
-                <>
-                  {mobileDetent === 'peek' ? 'Browse' : 'Expand'}{' '}
-                  <ChevronUp className="h-3.5 w-3.5" />
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setMobileDetent('full');
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-semibold text-amber-300 hover:bg-amber-500/25"
+                  >
+                    Expand <ChevronUp className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setMobileDetent('peek');
+                    }}
+                    className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[11px] font-medium text-slate-300 hover:bg-white/20"
+                  >
+                    Hide <ChevronDown className="h-3.5 w-3.5" />
+                  </button>
                 </>
               )}
-            </span>
+              {mobileDetent === 'full' && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMobileDetent('peek');
+                  }}
+                  className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-semibold text-amber-300 hover:bg-white/20"
+                >
+                  Minimize <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+              )}
+            </div>
           </div>
-        </button>
+        </div>
 
         {mobileDetent !== 'peek' && (
           <div className="flex-1 overflow-hidden border-t border-white/5">{drawerContent}</div>
@@ -909,6 +1301,8 @@ export function App() {
             <RockViewerModal
               model={model}
               initialRouteId={active3dModel.initialRouteId}
+              siblingModels={getRockModelsForArea(model.areaId)}
+              onSelectModel={(modelId) => setActive3dModel({ modelId })}
               onClose={() => setActive3dModel(null)}
             />
           </Suspense>

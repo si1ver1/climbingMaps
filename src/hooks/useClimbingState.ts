@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import rawDataset from '../data/woodson.json';
 import type {
   ClimbType,
   ClimbingArea,
@@ -9,11 +8,38 @@ import type {
   RouteWithDisplayCoords,
   WoodsonDataset,
 } from '../types/climbing';
-import { getDisplayCoordinates, matchesGradeBracket } from '../utils/grades';
+import {
+  getDisplayCoordinates,
+  haversineMeters,
+  matchesGradeBracket,
+} from '../utils/grades';
 
 const FAVORITES_KEY = 'woodson_3d_favorites_v1';
 const TICKS_KEY = 'woodson_3d_ticks_v1';
 const NOTES_KEY = 'woodson_3d_notes_v1';
+
+const EMPTY_DATASET: WoodsonDataset = {
+  meta: {
+    generatedAt: '',
+    sourcesUsed: [],
+    mpBlocked: false,
+    theCragBlocked: false,
+    areaCount: 0,
+    routeCount: 0,
+    poiCount: 0,
+    kmlPointCount: 0,
+    bounds: {
+      minLat: 32.97,
+      maxLat: 33.04,
+      minLng: -117.02,
+      maxLng: -116.93,
+    },
+  },
+  areas: [],
+  routes: [],
+  trails: [],
+  pointsOfInterest: [],
+};
 
 function loadSet(key: string): Set<string> {
   try {
@@ -37,8 +63,28 @@ function loadRecord(key: string): Record<string, string> {
   }
 }
 
-export function useClimbingState() {
-  const dataset = rawDataset as unknown as WoodsonDataset;
+export function useClimbingState(
+  userLocation?: { lat: number; lng: number } | null
+) {
+  const [dataset, setDataset] = useState<WoodsonDataset>(EMPTY_DATASET);
+  const [isLoadingDataset, setIsLoadingDataset] = useState<boolean>(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    import('../data/woodson.json')
+      .then((mod) => {
+        if (cancelled) return;
+        const loaded = (mod.default ?? mod) as unknown as WoodsonDataset;
+        setDataset(loaded);
+        setIsLoadingDataset(false);
+      })
+      .catch(() => {
+        if (!cancelled) setIsLoadingDataset(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const [filters, setFilters] = useState<FilterState>({
     search: '',
@@ -153,6 +199,24 @@ export function useClimbingState() {
     [dataset.routes]
   );
 
+  const areaDistances = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!userLocation) return map;
+    for (const a of dataset.areas) {
+      map.set(a.id, haversineMeters(userLocation.lat, userLocation.lng, a.lat, a.lng));
+    }
+    return map;
+  }, [dataset.areas, userLocation]);
+
+  const routeDistances = useMemo(() => {
+    const map = new Map<string, number>();
+    if (!userLocation) return map;
+    for (const r of allRoutesWithCoords) {
+      map.set(r.id, haversineMeters(userLocation.lat, userLocation.lng, r.lat, r.lng));
+    }
+    return map;
+  }, [allRoutesWithCoords, userLocation]);
+
   const filteredRoutes = useMemo(() => {
     const q = filters.search.trim().toLowerCase();
     const list = allRoutesWithCoords.filter((r) => {
@@ -172,7 +236,13 @@ export function useClimbingState() {
 
     const sorted = [...list];
     sorted.sort((a, b) => {
-      if (sortBy === 'stars') {
+      if (sortBy === 'nearest' && userLocation) {
+        const da = routeDistances.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+        const db = routeDistances.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+        if (Math.abs(da - db) > 1) return da - db;
+        return b.stars - a.stars;
+      }
+      if (sortBy === 'stars' || sortBy === 'nearest') {
         if (b.stars !== a.stars) return b.stars - a.stars;
         if (a.gradeSort !== b.gradeSort) return a.gradeSort - b.gradeSort;
         return a.name.localeCompare(b.name);
@@ -188,7 +258,15 @@ export function useClimbingState() {
       return a.name.localeCompare(b.name);
     });
     return sorted;
-  }, [allRoutesWithCoords, filters, favorites, ticks, sortBy]);
+  }, [
+    allRoutesWithCoords,
+    filters,
+    favorites,
+    ticks,
+    sortBy,
+    userLocation,
+    routeDistances,
+  ]);
 
   const filteredAreas: ClimbingArea[] = useMemo(() => {
     const q = filters.search.trim().toLowerCase();
@@ -204,7 +282,7 @@ export function useClimbingState() {
       filters.onlySaved ||
       q.length > 0;
 
-    return dataset.areas
+    const list = dataset.areas
       .filter((a) => {
         if (!hasActiveFilters) return true;
         const routeMatchCount = countsByArea.get(a.id) || 0;
@@ -215,7 +293,24 @@ export function useClimbingState() {
         ...a,
         routeCount: hasActiveFilters ? countsByArea.get(a.id) ?? 0 : a.routeCount,
       }));
-  }, [dataset.areas, filteredRoutes, filters]);
+
+    if (sortBy === 'nearest' && userLocation) {
+      list.sort(
+        (a, b) =>
+          (areaDistances.get(a.id) ?? Number.MAX_SAFE_INTEGER) -
+          (areaDistances.get(b.id) ?? Number.MAX_SAFE_INTEGER)
+      );
+    }
+
+    return list;
+  }, [
+    dataset.areas,
+    filteredRoutes,
+    filters,
+    sortBy,
+    userLocation,
+    areaDistances,
+  ]);
 
   const selectedArea = useMemo(
     () => dataset.areas.find((a) => a.id === selectedAreaId) ?? null,
@@ -257,8 +352,66 @@ export function useClimbingState() {
     [allRoutesWithCoords]
   );
 
+  const exportLogbookJson = useCallback(
+    () =>
+      JSON.stringify(
+        {
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          favorites: [...favorites],
+          ticks: [...ticks],
+          notes,
+        },
+        null,
+        2
+      ),
+    [favorites, ticks, notes]
+  );
+
+  const importLogbookJson = useCallback(
+    (raw: string): { ok: boolean; message: string } => {
+      try {
+        const parsed = JSON.parse(raw) as {
+          favorites?: unknown;
+          ticks?: unknown;
+          notes?: unknown;
+        };
+        if (!parsed || typeof parsed !== 'object') {
+          return { ok: false, message: 'Invalid backup file format.' };
+        }
+        const incomingFavs = Array.isArray(parsed.favorites)
+          ? parsed.favorites.filter((x): x is string => typeof x === 'string')
+          : [];
+        const incomingTicks = Array.isArray(parsed.ticks)
+          ? parsed.ticks.filter((x): x is string => typeof x === 'string')
+          : [];
+        const incomingNotes: Record<string, string> = {};
+        if (parsed.notes && typeof parsed.notes === 'object') {
+          for (const [k, v] of Object.entries(parsed.notes)) {
+            if (typeof v === 'string' && v.trim()) {
+              incomingNotes[k] = v;
+            }
+          }
+        }
+
+        setFavorites((prev) => new Set([...prev, ...incomingFavs]));
+        setTicks((prev) => new Set([...prev, ...incomingTicks]));
+        setNotes((prev) => ({ ...prev, ...incomingNotes }));
+
+        return {
+          ok: true,
+          message: `Imported ${incomingFavs.length} saved, ${incomingTicks.length} ticks, ${Object.keys(incomingNotes).length} notes.`,
+        };
+      } catch {
+        return { ok: false, message: 'Could not parse logbook JSON file.' };
+      }
+    },
+    []
+  );
+
   return {
     dataset,
+    isLoadingDataset,
     filters,
     sortBy,
     setSortBy,
@@ -272,6 +425,8 @@ export function useClimbingState() {
     filteredRoutes,
     areaRoutes,
     matchingRoutesForSearch,
+    areaDistances,
+    routeDistances,
     selectedAreaId,
     selectedRouteId,
     selectedArea,
@@ -284,5 +439,7 @@ export function useClimbingState() {
     toggleFavorite,
     toggleTick,
     setRouteNote,
+    exportLogbookJson,
+    importLogbookJson,
   };
 }

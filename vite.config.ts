@@ -10,10 +10,11 @@ export default defineConfig(({ command, mode }) => {
     build: {
       rollupOptions: {
         output: {
-          manualChunks: {
-            maplibre: ['maplibre-gl'],
-            icons: ['lucide-react'],
-            three: ['three'],
+          manualChunks(id) {
+            if (id.includes('node_modules/maplibre-gl')) return 'maplibre';
+            if (id.includes('node_modules/lucide-react')) return 'icons';
+            if (id.includes('node_modules/three')) return 'three';
+            if (id.includes('src/data/woodson.json')) return 'woodson-data';
           },
         },
       },

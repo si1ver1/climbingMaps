@@ -434,6 +434,78 @@ def main() -> None:
             "Elephant's Face to the left (5.10a / V0), a 5.6 featured face, and a 5.4 slabby downclimb."
         )
 
+    # 2c. Data Hygiene: remove trail-intersection waypoints, deduplicate apostrophe variants,
+    # fix known ungraded slab entry, and clean lowercase titles.
+    removed_intersections = 0
+    cleaned_routes: list[dict[str, Any]] = []
+    for r in routes:
+        if r["name"].strip().lower().startswith("intersection of "):
+            removed_intersections += 1
+            continue
+        cleaned_routes.append(r)
+    routes = cleaned_routes
+
+    # Merge exact-norm duplicate route names within the same area (prefer mp-* over kml-*)
+    merged_dups = 0
+    grouped_area_norm: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for r in routes:
+        norm_alnum = re.sub(r"[^a-z0-9]+", "", r["name"].lower())
+        grouped_area_norm.setdefault((r["areaId"], norm_alnum), []).append(r)
+
+    drop_ids: set[str] = set()
+    for (aid, norm_alnum), group in grouped_area_norm.items():
+        if len(group) < 2 or len(norm_alnum) < 4 or norm_alnum in ("unknown", "unnamed"):
+            continue
+        primary = next((g for g in group if g["id"].startswith("mp-")), group[0])
+        for other in group:
+            if other["id"] == primary["id"]:
+                continue
+            if not primary.get("hasExactGps") and other.get("hasExactGps"):
+                primary["lat"] = other["lat"]
+                primary["lng"] = other["lng"]
+                primary["hasExactGps"] = True
+            if not primary.get("imageUrl") and other.get("imageUrl"):
+                primary["imageUrl"] = other["imageUrl"]
+            if len(other.get("description", "")) > len(primary.get("description", "")):
+                primary["description"] = other["description"]
+            for t in other.get("types", []):
+                if t not in primary["types"]:
+                    primary["types"].append(t)
+            if other.get("stars", 0) > primary.get("stars", 0):
+                primary["stars"] = other["stars"]
+            drop_ids.add(other["id"])
+            merged_dups += 1
+
+    routes = [r for r in routes if r["id"] not in drop_ids]
+
+    keep_upper = {"FA", "OW", "NW", "SW", "NE", "SE", "TR", "N", "S", "E", "W", "L", "R"}
+    small_words = {"of", "to", "in", "on", "at", "the", "a", "an", "and", "or", "with", "for", "from"}
+    fixed_titles = 0
+    for r in routes:
+        if r["id"] == "kml-the-yoav-cracks-slab-5-4-399":
+            r["name"] = "Slab (5.4)"
+            r["grade"] = "5.4"
+            r["gradeSort"] = parse_grade_sort("5.4")
+            fixed_titles += 1
+            continue
+        name = r["name"].strip()
+        if name and name[0].islower():
+            tokens = name.split(" ")
+            out_tokens = []
+            for idx, tok in enumerate(tokens):
+                upper = tok.upper()
+                if upper in keep_upper or re.match(r"^V\d", upper) or re.match(r"^\d", tok):
+                    out_tokens.append(upper if upper in keep_upper or re.match(r"^V\d", upper) else tok)
+                elif idx > 0 and tok.lower() in small_words:
+                    out_tokens.append(tok.lower())
+                else:
+                    # Handle slash-joined parts like "offwidth/chimney"
+                    out_tokens.append(
+                        "/".join(p[:1].upper() + p[1:] if p else p for p in tok.split("/"))
+                    )
+            r["name"] = " ".join(out_tokens)
+            fixed_titles += 1
+
     # 3. Recompute area summaries & validate
     by_area: dict[str, list[dict[str, Any]]] = {}
     for r in routes:
@@ -479,6 +551,9 @@ def main() -> None:
     print(f"Filled descriptions: {enriched_desc}")
     print(f"New named subclimbs: {added_subclimbs}")
     print(f"Reassigned to closer area: {reassigned_area}")
+    print(f"Removed intersections: {removed_intersections}")
+    print(f"Merged duplicate routes: {merged_dups}")
+    print(f"Title-cased routes:    {fixed_titles}")
     print(f"Empty areas:         {len(empty_areas)} {empty_areas}")
     print(f"Total routes:        {len(routes)}")
     print(f"Unique GPS routes:   {before_uniq} -> {after_uniq}")
